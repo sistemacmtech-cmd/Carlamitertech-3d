@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="pt-BR" class="dark">
 <head>
@@ -198,7 +197,7 @@
     <!-- ==================== CABEÇALHO PRINCIPAL CARLA MITER TECH ==================== -->
     <header class="sticky top-0 z-40 cmt-surface/90 backdrop-blur-md border-b cmt-border">
         <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-            
+
             <!-- Identidade da Marca -->
             <a href="https://carlamiter038-source.github.io/carlamitertech/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 group">
                 <div class="w-10 h-10 rounded-xl cmt-accent-bg flex items-center justify-center font-display font-extrabold text-base shadow-lg transition-transform group-hover:scale-105">
@@ -259,7 +258,7 @@
                     Animações 3D & Motion Graphics de 5 a 12 Segundos
                 </h1>
                 <p class="text-xs sm:text-sm cmt-text-secondary mt-0.5 max-w-3xl">
-                    Explore, personalize a duração exata (5.0s a 12.0s), grave vídeos WebM para redes sociais ou copie o código pronto para incorporar diretamente no portfólio <strong class="font-semibold">Carla Miter Tech</strong>.
+                    Explore, personalize a duração exata (5.0s a 12.0s), baixe qualquer cena 3D em vídeo WebM para redes sociais ou copie o código pronto para incorporar no portfólio <strong class="font-semibold">Carla Miter Tech</strong>.
                 </p>
             </div>
 
@@ -344,9 +343,9 @@
 
                 <!-- HUD Superior Direito (Gravar WebM + Recentrar Câmara) -->
                 <div class="absolute top-3.5 right-3.5 flex items-center gap-2 z-10">
-                    <button id="btn-record-webm" onclick="toggleWebMRecording()" class="px-3 py-1.5 rounded-xl cmt-surface/95 hover:border-rose-500/60 backdrop-blur-md border cmt-border text-xs font-bold transition flex items-center gap-2 shadow-md" title="Gravar e baixar loop em vídeo WebM para Instagram/Reels">
+                    <button id="btn-record-webm" onclick="toggleWebMRecording()" class="px-3 py-1.5 rounded-xl cmt-surface/95 hover:border-rose-500/60 backdrop-blur-md border cmt-border text-xs font-bold transition flex items-center gap-2 shadow-md" title="Gravar e baixar qualquer cena 3D em vídeo WebM">
                         <span id="rec-indicator" class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-                        <span id="rec-btn-label">Gravar WebM</span>
+                        <span id="rec-btn-label">Baixar Vídeo</span>
                     </button>
 
                     <button onclick="resetCameraAngle()" class="p-2 rounded-xl cmt-surface/95 hover:opacity-85 backdrop-blur-md border cmt-border transition shadow-md" title="Recentrar Câmara 3D">
@@ -458,14 +457,28 @@
                     </div>
                 </div>
 
+                <!-- Resolução de Vídeo WebM -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-semibold">Resolução do Vídeo (.webm)</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="setVideoResolution(1280, 720)" id="res-720p" class="res-btn py-1.5 px-2.5 rounded-xl cmt-accent-bg text-[11px] font-mono font-bold transition text-center">
+                            HD 1280×720
+                        </button>
+                        <button onclick="setVideoResolution(1920, 1080)" id="res-1080p" class="res-btn py-1.5 px-2.5 rounded-xl cmt-surface border cmt-border text-[11px] font-mono font-bold hover:opacity-80 transition text-center">
+                            FHD 1920×1080
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Botões de Integração & Exportação -->
                 <div class="pt-3 border-t cmt-border space-y-2.5">
-                    <button onclick="openIntegrateModal()" class="w-full py-2.5 px-4 rounded-xl cmt-accent-bg text-xs font-bold transition shadow-md flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-code"></i> Incorporar no Site Carla Miter Tech
+                    <button id="btn-export-video-aside" onclick="toggleWebMRecording()" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition shadow-md flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-video"></i>
+                        <span id="aside-video-label">Baixar Cena 3D em Vídeo</span>
                     </button>
 
-                    <button onclick="toggleWebMRecording()" class="w-full py-2.5 px-4 rounded-xl cmt-surface-alt hover:opacity-85 border cmt-border text-xs font-bold transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-video text-rose-500"></i> Baixar Vídeo (WebM)
+                    <button onclick="openIntegrateModal()" class="w-full py-2.5 px-4 rounded-xl cmt-accent-bg text-xs font-bold transition shadow-md flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-code"></i> Incorporar no Site Carla Miter Tech
                     </button>
                 </div>
 
@@ -488,9 +501,9 @@
             <i class="fa-solid fa-sliders text-sm"></i>
             <span>5s–12s</span>
         </button>
-        <button onclick="openIntegrateModal()" class="flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-semibold cmt-text-secondary">
-            <i class="fa-solid fa-code text-sm"></i>
-            <span>Integrar</span>
+        <button onclick="toggleWebMRecording()" class="flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold text-rose-500">
+            <i class="fa-solid fa-video text-sm"></i>
+            <span>Vídeo</span>
         </button>
         <button onclick="openWhatsAppQuote()" class="flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold text-emerald-500">
             <i class="fa-brands fa-whatsapp text-sm"></i>
@@ -622,6 +635,8 @@
             isLooping: true,
             speed: 1.0,
             intensity: 0.75,
+            videoWidth: 1280,
+            videoHeight: 720,
             cameraRotX: 0.24,
             cameraRotY: 0.45,
             isDragging: false,
@@ -636,6 +651,9 @@
         let mediaRecorder = null;
         let recordedChunks = [];
         let isRecording = false;
+        let recordTimerId = null;
+        let exportCanvas = null;
+        let exportCtx = null;
 
         // =========================================================================
         // 3. INICIALIZAÇÃO
@@ -654,13 +672,14 @@
             const box = document.getElementById('toast-box');
             const el = document.createElement('div');
             const accent = type === 'success' ? 'border-emerald-500' : (type === 'rec' ? 'border-rose-500' : 'border-purple-500');
+            const icon = type === 'rec' ? 'fa-circle-dot text-rose-500 rec-dot' : 'fa-circle-check text-emerald-500';
             el.className = `cmt-surface border cmt-border border-l-4 ${accent} px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2.5 transition-all duration-300`;
-            el.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500"></i><span>${msg}</span>`;
+            el.innerHTML = `<i class="fa-solid ${icon}"></i><span>${msg}</span>`;
             box.appendChild(el);
             setTimeout(() => {
                 el.style.opacity = '0';
                 setTimeout(() => el.remove(), 300);
-            }, 3200);
+            }, 3400);
         }
 
         // =========================================================================
@@ -678,7 +697,6 @@
                     : 'theme-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold cmt-text-secondary hover:opacity-80 transition flex items-center gap-1.5';
             });
 
-            // Atualiza automaticamente a paleta monocromática se o usuário escolher Claro P&B
             if (themeName === 'light-minimal' && studio.activePaletteId === 'cmt-purple') {
                 selectPalette('cmt-mono');
             } else if (themeName !== 'light-minimal' && studio.activePaletteId === 'cmt-mono') {
@@ -824,7 +842,6 @@
             }
         }
 
-        // CENA 1: Núcleo Tech Carla Miter 3D
         function buildNucleoCMT(palette) {
             const coreGeo = new THREE.IcosahedronGeometry(2.05, 1);
             const coreMat = new THREE.MeshStandardMaterial({
@@ -868,7 +885,6 @@
             sceneObjects.nucleo = { coreMesh, innerMesh, ring1, ring2, particles };
         }
 
-        // CENA 2: Cartão Digital Interativo CSS 3D (@carlamitertech)
         function buildCartaoDigitalCSS3D(container, palette) {
             container.innerHTML = `
                 <div id="css3d-world-card" class="css3d-world relative w-full max-w-[360px] h-52 sm:h-56 rounded-3xl p-6 flex flex-col justify-between border border-white/25 shadow-2xl overflow-hidden text-white"
@@ -898,7 +914,6 @@
             `;
         }
 
-        // CENA 3: Malha de Dados & Sistemas 3D
         function buildMalhaDados(palette) {
             const nodes = [];
             const gridSize = 12;
@@ -922,7 +937,6 @@
             sceneObjects.waveNodes = nodes;
         }
 
-        // CENA 4: Tipografia Cinética 3D
         function buildTipografiaCSS3D(container, palette) {
             const layers = [0, 8, 16, 24, 32];
             const layerHtml = layers.map((z, i) => {
@@ -946,7 +960,6 @@
             `;
         }
 
-        // CENA 5: Túnel Geométrico & Vinheta Intro (5–12s)
         function buildTunelVinheta(palette) {
             const rings = [];
             const count = 18;
@@ -966,7 +979,7 @@
         }
 
         // =========================================================================
-        // 7. LOOP PRINCIPAL DE ANIMAÇÃO (CICLO PRECISO DE 5.0s A 12.0s)
+        // 7. LOOP PRINCIPAL DE ANIMAÇÃO & COMPOSITOR DE VÍDEO
         // =========================================================================
         function animateLoop(now) {
             const dt = (now - studio.lastFrameTime) / 1000;
@@ -994,11 +1007,19 @@
             document.getElementById('time-percentage').textContent = `${Math.round(progress * 100)}% do ciclo`;
             document.getElementById('timeline-scrubber').value = Math.round(progress * 1000);
 
-            renderFrame(progress, fullAngle, wave);
+            const rotY = (studio.cameraRotY * 42) + Math.sin(fullAngle) * 26 * studio.intensity;
+            const rotX = (-studio.cameraRotX * 42) + Math.cos(fullAngle) * 16 * studio.intensity;
+
+            renderFrame(progress, fullAngle, wave, rotX, rotY);
+
+            if (isRecording && exportCanvas && exportCtx) {
+                drawExportFrame(progress, fullAngle, wave, rotX, rotY);
+            }
+
             requestAnimationFrame(animateLoop);
         }
 
-        function renderFrame(progress, angle, wave) {
+        function renderFrame(progress, angle, wave, rotX, rotY) {
             const currentScene = SCENES.find(s => s.id === studio.activeSceneId);
             const amp = studio.intensity;
 
@@ -1036,9 +1057,6 @@
 
                 renderer.render(scene, camera);
             } else {
-                const rotY = (studio.cameraRotY * 42) + Math.sin(angle) * 26 * amp;
-                const rotX = (-studio.cameraRotX * 42) + Math.cos(angle) * 16 * amp;
-
                 if (currentScene.id === 'cartao-digital') {
                     const card = document.getElementById('css3d-world-card');
                     const glare = document.getElementById('holo-glare');
@@ -1051,6 +1069,109 @@
                     if (typo) typo.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
                 }
             }
+        }
+
+        function drawExportFrame(progress, angle, wave, rotX, rotY) {
+            const w = exportCanvas.width;
+            const h = exportCanvas.height;
+            const palette = PALETTES.find(p => p.id === studio.activePaletteId);
+            const currentScene = SCENES.find(s => s.id === studio.activeSceneId);
+
+            // Fundo gradiente compatível com o tema
+            const bgGrad = exportCtx.createLinearGradient(0, 0, w, h);
+            if (studio.theme === 'light-minimal') {
+                bgGrad.addColorStop(0, '#f8fafc');
+                bgGrad.addColorStop(1, '#e2e8f0');
+            } else if (studio.theme === 'purple-pink') {
+                bgGrad.addColorStop(0, '#12071c');
+                bgGrad.addColorStop(1, '#28123d');
+            } else {
+                bgGrad.addColorStop(0, '#07090f');
+                bgGrad.addColorStop(1, '#161c2e');
+            }
+            exportCtx.fillStyle = bgGrad;
+            exportCtx.fillRect(0, 0, w, h);
+
+            // Glow central suave
+            const glow = exportCtx.createRadialGradient(w / 2, h / 2, 20, w / 2, h / 2, w * 0.45);
+            glow.addColorStop(0, `${palette.primary}38`);
+            glow.addColorStop(1, 'transparent');
+            exportCtx.fillStyle = glow;
+            exportCtx.fillRect(0, 0, w, h);
+
+            if (currentScene.engine === 'three') {
+                const srcCanvas = document.getElementById('three-canvas');
+                const scale = Math.min(w / srcCanvas.width, h / srcCanvas.height);
+                const dw = srcCanvas.width * scale;
+                const dh = srcCanvas.height * scale;
+                exportCtx.drawImage(srcCanvas, (w - dw) / 2, (h - dh) / 2, dw, dh);
+            } else if (currentScene.id === 'cartao-digital') {
+                exportCtx.save();
+                exportCtx.translate(w / 2, h / 2);
+                const skewX = Math.sin((rotY * Math.PI) / 180) * 0.16;
+                const scaleY = Math.max(0.75, Math.cos((rotX * Math.PI) / 180));
+                const cardW = Math.min(w * 0.56, 680);
+                const cardH = cardW * 0.58;
+                exportCtx.transform(1, skewX, -skewX * 0.4, scaleY, 0, wave * 12);
+
+                const cardGrad = exportCtx.createLinearGradient(-cardW / 2, -cardH / 2, cardW / 2, cardH / 2);
+                cardGrad.addColorStop(0, '#0f172a');
+                cardGrad.addColorStop(0.55, '#1e1b4b');
+                cardGrad.addColorStop(1, '#3b0764');
+
+                exportCtx.fillStyle = cardGrad;
+                exportCtx.beginPath();
+                exportCtx.roundRect(-cardW / 2, -cardH / 2, cardW, cardH, 28);
+                exportCtx.fill();
+
+                exportCtx.lineWidth = 2;
+                exportCtx.strokeStyle = palette.primary;
+                exportCtx.stroke();
+
+                exportCtx.fillStyle = palette.primary;
+                exportCtx.font = `bold ${Math.round(cardH * 0.09)}px "JetBrains Mono", monospace`;
+                exportCtx.fillText('@carlamitertech', -cardW / 2 + 36, -cardH / 2 + 54);
+
+                exportCtx.fillStyle = '#ffffff';
+                exportCtx.font = `800 ${Math.round(cardH * 0.15)}px "Space Grotesk", sans-serif`;
+                exportCtx.fillText('CARLA MITER TECH', -cardW / 2 + 36, 8);
+
+                exportCtx.fillStyle = '#cbd5e1';
+                exportCtx.font = `500 ${Math.round(cardH * 0.075)}px Inter, sans-serif`;
+                exportCtx.fillText('Sistemas Web • PWAs • Design & Contabilidade MEI', -cardW / 2 + 36, cardH / 2 - 36);
+                exportCtx.restore();
+            } else if (currentScene.id === 'tipografia-3d') {
+                exportCtx.save();
+                exportCtx.translate(w / 2, h / 2);
+                const depthOffset = wave * 18;
+                const textColor = studio.theme === 'light-minimal' ? '#09090b' : '#ffffff';
+
+                // Camadas de profundidade
+                for (let i = 4; i >= 1; i--) {
+                    exportCtx.fillStyle = `${palette.primary}33`;
+                    exportCtx.font = `800 ${Math.round(w * 0.082)}px "Space Grotesk", sans-serif`;
+                    exportCtx.textAlign = 'center';
+                    exportCtx.fillText('CARLA MITER TECH', i * 4 + depthOffset * 0.2, i * 3);
+                }
+
+                exportCtx.fillStyle = textColor;
+                exportCtx.font = `800 ${Math.round(w * 0.082)}px "Space Grotesk", sans-serif`;
+                exportCtx.textAlign = 'center';
+                exportCtx.fillText('CARLA MITER TECH', 0, 0);
+
+                exportCtx.fillStyle = palette.secondary;
+                exportCtx.font = `700 ${Math.round(w * 0.024)}px "JetBrains Mono", monospace`;
+                exportCtx.fillText('INOVAÇÃO DIGITAL • ANIMAÇÃO 3D', 0, Math.round(w * 0.055));
+                exportCtx.restore();
+            }
+
+            // Assinatura discreta no rodapé do vídeo
+            exportCtx.fillStyle = studio.theme === 'light-minimal' ? 'rgba(9,9,11,0.65)' : 'rgba(248,250,252,0.7)';
+            exportCtx.font = `600 ${Math.round(h * 0.022)}px "JetBrains Mono", monospace`;
+            exportCtx.textAlign = 'left';
+            exportCtx.fillText(`${currentScene.name} • ${studio.duration.toFixed(1)}s`, 28, h - 24);
+            exportCtx.textAlign = 'right';
+            exportCtx.fillText('@carlamitertech', w - 28, h - 24);
         }
 
         // =========================================================================
@@ -1071,6 +1192,19 @@
             document.getElementById('timeline-scrubber').addEventListener('input', (e) => {
                 studio.elapsed = (parseInt(e.target.value, 10) / 1000) * studio.duration;
             });
+        }
+
+        function setVideoResolution(width, height) {
+            studio.videoWidth = width;
+            studio.videoHeight = height;
+
+            const is720 = width === 1280;
+            document.getElementById('res-720p').className = is720
+                ? 'res-btn py-1.5 px-2.5 rounded-xl cmt-accent-bg text-[11px] font-mono font-bold transition text-center'
+                : 'res-btn py-1.5 px-2.5 rounded-xl cmt-surface border cmt-border text-[11px] font-mono font-bold hover:opacity-80 transition text-center';
+            document.getElementById('res-1080p').className = !is720
+                ? 'res-btn py-1.5 px-2.5 rounded-xl cmt-accent-bg text-[11px] font-mono font-bold transition text-center'
+                : 'res-btn py-1.5 px-2.5 rounded-xl cmt-surface border cmt-border text-[11px] font-mono font-bold hover:opacity-80 transition text-center';
         }
 
         function setExactDuration(seconds) {
@@ -1181,64 +1315,110 @@
         }
 
         // =========================================================================
-        // 9. GRAVAÇÃO DE VÍDEO WEBM (5s – 12s) PARA REDES SOCIAIS @carlamitertech
+        // 9. GRAVAÇÃO DE VÍDEO WEBM (TODAS AS CENAS 3D • 5s – 12s)
         // =========================================================================
-        function toggleWebMRecording() {
-            const currentScene = SCENES.find(s => s.id === studio.activeSceneId);
-            if (currentScene.engine !== 'three') {
-                showToast('Para cenas CSS 3D, clique em "Integrar no Meu Site" para copiar o código HTML5/CSS3!');
-                return;
-            }
+        function getSupportedWebMMimeType() {
+            const candidates = [
+                'video/webm;codecs=vp9',
+                'video/webm;codecs=vp8',
+                'video/webm'
+            ];
+            if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
+            return candidates.find(type => MediaRecorder.isTypeSupported(type)) || '';
+        }
 
+        function updateRecordingButtonsUI(recording) {
+            const label = recording ? `Gravando (${studio.duration.toFixed(1)}s)...` : 'Baixar Vídeo';
+            document.getElementById('rec-btn-label').textContent = label;
+            document.getElementById('aside-video-label').textContent = recording
+                ? `Gravando Vídeo (${studio.duration.toFixed(1)}s)...`
+                : 'Baixar Cena 3D em Vídeo';
+
+            const dot = document.getElementById('rec-indicator');
+            if (recording) dot.classList.add('rec-dot');
+            else dot.classList.remove('rec-dot');
+        }
+
+        function toggleWebMRecording() {
             if (isRecording) {
                 stopWebMRecording();
                 return;
             }
 
-            const canvas = document.getElementById('three-canvas');
-            if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
-                showToast('Seu navegador não suporta gravação direta de vídeo WebM.');
+            exportCanvas = document.createElement('canvas');
+            exportCanvas.width = studio.videoWidth;
+            exportCanvas.height = studio.videoHeight;
+            exportCtx = exportCanvas.getContext('2d');
+
+            if (!exportCanvas.captureStream || typeof MediaRecorder === 'undefined') {
+                showToast('Seu navegador não suporta exportação direta de vídeo WebM.');
                 return;
             }
 
             try {
-                const stream = canvas.captureStream(60);
-                mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+                const stream = exportCanvas.captureStream(30);
+                const mimeType = getSupportedWebMMimeType();
+                mediaRecorder = mimeType
+                    ? new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 6000000 })
+                    : new MediaRecorder(stream, { videoBitsPerSecond: 6000000 });
+
                 recordedChunks = [];
 
-                mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+                mediaRecorder.ondataavailable = e => {
+                    if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+                };
+
                 mediaRecorder.onstop = () => {
-                    const blob = new Blob(recordedChunks, { type: 'video/webm' });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = `carlamitertech-${studio.activeSceneId}-${studio.duration.toFixed(1)}s.webm`;
-                    a.click();
-                    URL.revokeObjectURL(url);
-                    showToast(`Vídeo WebM (${studio.duration.toFixed(1)}s) baixado com sucesso!`, 'success');
+                    const blobType = mimeType || 'video/webm';
+                    const blob = new Blob(recordedChunks, { type: blobType });
+                    if (blob.size > 0) {
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `carlamitertech-${studio.activeSceneId}-${studio.duration.toFixed(1)}s-${studio.videoHeight}p.webm`;
+                        a.click();
+                        setTimeout(() => URL.revokeObjectURL(url), 1000);
+                        showToast(`Vídeo WebM (${studio.duration.toFixed(1)}s • ${studio.videoHeight}p) baixado!`, 'success');
+                    } else {
+                        showToast('Não foi possível gerar quadros de vídeo neste navegador.');
+                    }
+                    exportCanvas = null;
+                    exportCtx = null;
                 };
 
                 studio.elapsed = 0;
                 studio.isPlaying = true;
                 updatePlayPauseUI();
 
-                mediaRecorder.start();
+                mediaRecorder.start(200);
                 isRecording = true;
-                document.getElementById('rec-indicator').classList.add('rec-dot');
-                document.getElementById('rec-btn-label').textContent = `Gravando (${studio.duration.toFixed(1)}s)...`;
-                showToast(`Gravando ciclo exato de ${studio.duration.toFixed(1)}s para @carlamitertech...`, 'rec');
+                updateRecordingButtonsUI(true);
+                showToast(`Gravando cena 3D em ${studio.videoHeight}p por ${studio.duration.toFixed(1)}s...`, 'rec');
 
-                setTimeout(() => { if (isRecording) stopWebMRecording(); }, (studio.duration / studio.speed) * 1000);
+                const totalMs = Math.max(500, (studio.duration / studio.speed) * 1000);
+                recordTimerId = setTimeout(() => {
+                    if (isRecording) stopWebMRecording();
+                }, totalMs);
             } catch (e) {
-                showToast('Não foi possível iniciar a gravação neste navegador.');
+                exportCanvas = null;
+                exportCtx = null;
+                showToast('Não foi possível iniciar a gravação de vídeo neste navegador.');
             }
         }
 
         function stopWebMRecording() {
-            if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+            if (recordTimerId) {
+                clearTimeout(recordTimerId);
+                recordTimerId = null;
+            }
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                if (typeof mediaRecorder.requestData === 'function') {
+                    try { mediaRecorder.requestData(); } catch (_) {}
+                }
+                mediaRecorder.stop();
+            }
             isRecording = false;
-            document.getElementById('rec-indicator').classList.remove('rec-dot');
-            document.getElementById('rec-btn-label').textContent = 'Gravar WebM';
+            updateRecordingButtonsUI(false);
         }
 
         // =========================================================================
@@ -1403,4 +1583,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </script>
 </body>
 </html>
-```
+

@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Carla Miter Tech | Estúdio Interativo de Animações 3D (5s – 12s)</title>
-    <meta name="description" content="Estúdio e vitrine interativa de animações 3D e motion graphics (5 a 12 segundos) por Carla Miter Tech (@carlamitertech). Sistemas Web, PWAs, Design & Motion Design.">
+    <title>Carla Miter Tech | Estúdio Interativo de Animações 3D (20 Cenas • 5s – 12s)</title>
+    <meta name="description" content="Estúdio e vitrine interativa de animações 3D e motion graphics (20 cenas, 5 a 12 segundos) por Carla Miter Tech (@carlamitertech). Sistemas Web, PWAs, Design & Motion Design.">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -36,12 +36,6 @@
     </script>
 
     <style>
-        /* =========================================================
-           SISTEMA DE TEMAS CARLA MITER TECH (CSS VARIABLES)
-           1. Dark Tech (Padrão)
-           2. Light Minimalist P&B
-           3. Roxo-Rosa Moderno
-           ========================================================= */
         :root,
         [data-theme="dark-tech"] {
             --bg-app: #07090f;
@@ -119,7 +113,6 @@
             -webkit-text-fill-color: transparent;
         }
 
-        /* Palco 3D Grid */
         .stage-grid {
             background-image:
                 radial-gradient(circle at 50% 50%, var(--stage-glow) 0%, transparent 72%),
@@ -128,7 +121,6 @@
             background-size: 100% 100%, 34px 34px, 34px 34px;
         }
 
-        /* Range Sliders Customizados */
         input[type="range"] {
             -webkit-appearance: none;
             appearance: none;
@@ -157,7 +149,6 @@
             transform: scale(1.15);
         }
 
-        /* CSS3 3D Transforms */
         .css3d-viewport {
             perspective: 1100px;
             transform-style: preserve-3d;
@@ -167,7 +158,6 @@
             transition: transform 0.06s linear;
         }
 
-        /* Reflexo Holográfico do Cartão Digital */
         .holo-sheen {
             background: linear-gradient(
                 115deg,
@@ -186,7 +176,6 @@
         }
         .rec-dot { animation: pulseRec 1s infinite; }
 
-        /* Scrollbar discreta */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
@@ -198,7 +187,6 @@
     <header class="sticky top-0 z-40 cmt-surface/90 backdrop-blur-md border-b cmt-border">
         <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
 
-            <!-- Identidade da Marca -->
             <a href="https://carlamiter038-source.github.io/carlamitertech/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 group">
                 <div class="w-10 h-10 rounded-xl cmt-accent-bg flex items-center justify-center font-display font-extrabold text-base shadow-lg transition-transform group-hover:scale-105">
                     CM
@@ -207,14 +195,13 @@
                     <div class="flex items-center gap-2">
                         <span class="font-display font-extrabold text-base sm:text-lg tracking-tight">Carla Miter <span class="cmt-accent-text">Tech</span></span>
                         <span class="hidden sm:inline-block px-2 py-0.5 rounded-md cmt-surface-alt border cmt-border font-mono text-[10px] font-bold">
-                            STUDIO 3D • 5–12s
+                            20 CENAS • 5–12s
                         </span>
                     </div>
                     <p class="text-[11px] cmt-text-secondary hidden md:block">Soluções Digitais, Sistemas Web, PWAs & Motion Design 3D</p>
                 </div>
             </a>
 
-            <!-- Seletor de Tema Visual (3 Modos) -->
             <div class="flex items-center gap-1.5 cmt-surface-alt p-1 rounded-xl border cmt-border" title="Alternar Tema Visual">
                 <button onclick="setAppTheme('dark-tech')" data-theme-btn="dark-tech" class="theme-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 cmt-accent-bg shadow-sm" title="Modo Escuro Tech">
                     <i class="fa-solid fa-moon"></i>
@@ -230,7 +217,6 @@
                 </button>
             </div>
 
-            <!-- Ações Rápidas (Integrar no Site + WhatsApp) -->
             <div class="flex items-center gap-2">
                 <button onclick="openIntegrateModal()" class="px-3 py-2 rounded-xl cmt-surface-alt hover:opacity-90 border cmt-border text-xs font-bold transition flex items-center gap-2">
                     <i class="fa-solid fa-code"></i>
@@ -252,17 +238,16 @@
                 <div class="flex flex-wrap items-center gap-2 text-xs font-mono cmt-text-secondary mb-1">
                     <span class="font-bold cmt-accent-text">@carlamitertech</span>
                     <span>•</span>
-                    <span>Portfólio Interativo & Motion Lab</span>
+                    <span>20 Animações 3D & Motion Lab</span>
                 </div>
                 <h1 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight">
-                    Animações 3D & Motion Graphics de 5 a 12 Segundos
+                    20 Animações 3D & Motion Graphics de 5 a 12 Segundos
                 </h1>
                 <p class="text-xs sm:text-sm cmt-text-secondary mt-0.5 max-w-3xl">
-                    Baixe direto no celular em <strong class="font-semibold">MP4 ou WebM</strong> nos formatos <strong class="font-semibold">Stories (5s)</strong>, <strong class="font-semibold">Vinheta (8s)</strong> ou <strong class="font-semibold">Show (12s)</strong> para o portfólio <strong class="font-semibold">Carla Miter Tech</strong>.
+                    Escolha entre <strong class="font-semibold">20 estilos de animação</strong> e baixe direto no celular em <strong class="font-semibold">MP4 ou WebM</strong> nos formatos <strong class="font-semibold">Stories (5s)</strong>, <strong class="font-semibold">Vinheta (8s)</strong> ou <strong class="font-semibold">Show (12s)</strong>.
                 </p>
             </div>
 
-            <!-- Links Rápidos do Ecossistema Carla Miter Tech -->
             <div class="flex flex-wrap items-center gap-2 shrink-0">
                 <a href="https://carlamiter038-source.github.io/carlamitertech/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl cmt-surface border cmt-border text-xs font-semibold hover:opacity-85 transition flex items-center gap-2">
                     <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
@@ -279,22 +264,21 @@
     <!-- ==================== WORKSPACE DO ESTÚDIO 3D ==================== -->
     <main id="studio-workspace" class="flex-grow max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-        <!-- COLUNA ESQUERDA: CATÁLOGO DE CENAS CARLA MITER TECH (3 Colunas) -->
+        <!-- COLUNA ESQUERDA: CATÁLOGO DE 20 CENAS CARLA MITER TECH (3 Colunas) -->
         <aside id="section-cenas" class="lg:col-span-3 flex flex-col gap-4 order-2 lg:order-1">
             <div class="cmt-surface border cmt-border rounded-2xl p-4 shadow-sm">
                 <div class="flex items-center justify-between mb-3">
                     <h2 class="font-display font-bold text-xs uppercase tracking-wider flex items-center gap-2">
-                        <i class="fa-solid fa-cubes cmt-accent-text"></i> Cenas 3D (5s – 12s)
+                        <i class="fa-solid fa-cubes cmt-accent-text"></i> Animações 3D (5s – 12s)
                     </h2>
-                    <span class="text-[11px] font-mono cmt-text-muted">5 Presets</span>
+                    <span class="text-[11px] font-mono cmt-text-muted">20 Tipos</span>
                 </div>
 
-                <div id="scenes-list" class="space-y-2.5">
+                <div id="scenes-list" class="space-y-2 max-h-[540px] overflow-y-auto pr-1">
                     <!-- Renderizado dinamicamente via JS -->
                 </div>
             </div>
 
-            <!-- Card de Serviços & CTA WhatsApp -->
             <div class="cmt-surface border cmt-border rounded-2xl p-4 space-y-3 shadow-sm">
                 <div class="flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-lg cmt-accent-bg flex items-center justify-center text-xs">
@@ -320,18 +304,14 @@
         <!-- COLUNA CENTRAL: PALCO 3D INTERATIVO & LINHA DO TEMPO (6 Colunas) -->
         <section id="section-palco" class="lg:col-span-6 flex flex-col gap-4 order-1 lg:order-2">
 
-            <!-- Palco / Viewport 3D -->
             <div id="viewport-wrapper" class="relative w-full h-[350px] sm:h-[440px] lg:h-[490px] rounded-3xl cmt-surface border cmt-border overflow-hidden shadow-xl stage-grid select-none cursor-grab active:cursor-grabbing">
 
-                <!-- Canvas WebGL / Three.js -->
                 <canvas id="three-canvas" class="w-full h-full block"></canvas>
 
-                <!-- Palco Híbrido CSS3 3D -->
                 <div id="css3d-stage" class="hidden absolute inset-0 flex items-center justify-center css3d-viewport pointer-events-none p-4">
                     <!-- Injetado dinamicamente nas cenas CSS 3D -->
                 </div>
 
-                <!-- HUD Superior Esquerdo -->
                 <div class="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-2 pointer-events-none">
                     <span id="hud-tech-badge" class="px-2.5 py-1 rounded-lg cmt-surface/90 backdrop-blur-md border cmt-border text-[11px] font-mono font-bold">
                         WebGL • Three.js 3D
@@ -341,7 +321,6 @@
                     </span>
                 </div>
 
-                <!-- HUD Superior Direito (Baixar Vídeo + Recentrar Câmara) -->
                 <div class="absolute top-3.5 right-3.5 flex items-center gap-2 z-10">
                     <button id="btn-record-webm" onclick="toggleWebMRecording()" class="px-3 py-1.5 rounded-xl cmt-surface/95 hover:border-rose-500/60 backdrop-blur-md border cmt-border text-xs font-bold transition flex items-center gap-2 shadow-md" title="Gravar e baixar qualquer cena 3D em vídeo">
                         <span id="rec-indicator" class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
@@ -353,17 +332,14 @@
                     </button>
                 </div>
 
-                <!-- HUD Inferior (Coordenadas + Marca d'água discreta) -->
                 <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] font-mono cmt-text-secondary pointer-events-none">
                     <span id="hud-camera-coords">Arraste para girar 3D • X 14° Y 26°</span>
                     <span class="font-bold opacity-80">@carlamitertech</span>
                 </div>
             </div>
 
-            <!-- Barra de Linha do Tempo & Transporte -->
             <div class="cmt-surface border cmt-border rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
 
-                <!-- Scrubber da Linha do Tempo (0.00s até 5.0s–12.0s) -->
                 <div class="space-y-1.5">
                     <div class="flex items-center justify-between text-xs font-mono">
                         <span class="font-bold cmt-accent-text" id="time-current">0.00s</span>
@@ -373,7 +349,6 @@
                     <input type="range" id="timeline-scrubber" min="0" max="1000" value="0" class="w-full">
                 </div>
 
-                <!-- Controles de Reprodução e Velocidade -->
                 <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
                     <div class="flex items-center gap-2">
                         <button id="btn-play-pause" onclick="togglePlayPause()" class="px-4 py-2.5 rounded-xl cmt-accent-bg font-bold text-xs transition flex items-center gap-2 shadow-md">
@@ -391,7 +366,6 @@
                         </button>
                     </div>
 
-                    <!-- Seletor de Velocidade (0.5x, 1.0x, 1.5x) -->
                     <div class="flex items-center gap-1 cmt-surface-alt p-1 rounded-xl border cmt-border">
                         <span class="text-[11px] font-mono cmt-text-muted px-2">Vel:</span>
                         <button onclick="setPlaybackSpeed(0.5)" data-speed="0.5" class="speed-btn px-2.5 py-1 rounded-lg text-xs font-mono font-semibold cmt-text-secondary transition">0.5x</button>
@@ -413,7 +387,6 @@
                     <p class="text-[11px] cmt-text-secondary mt-0.5">Configure entre 5.0s e 12.0s ou baixe direto no celular</p>
                 </div>
 
-                <!-- CONTROLE DE DURAÇÃO (5.0s a 12.0s) + BOTÕES RÁPIDOS -->
                 <div class="cmt-surface-alt border cmt-border rounded-xl p-3.5 space-y-3">
                     <div class="flex items-center justify-between">
                         <label for="duration-slider" class="text-xs font-bold flex items-center gap-1.5">
@@ -426,7 +399,6 @@
 
                     <input type="range" id="duration-slider" min="5" max="12" step="0.5" value="8" class="w-full">
 
-                    <!-- Atalhos Rápidos de Formato -->
                     <div class="grid grid-cols-3 gap-1.5 pt-1">
                         <button onclick="setExactDuration(5.0)" class="dur-preset-btn py-1.5 px-2 rounded-lg cmt-surface border cmt-border text-[11px] font-mono font-bold hover:opacity-80 transition text-center">
                             5s Stories
@@ -440,7 +412,6 @@
                     </div>
                 </div>
 
-                <!-- FORMATO DO ARQUIVO DE VÍDEO (MP4 vs WEBM) -->
                 <div class="space-y-2">
                     <label class="block text-xs font-semibold">Formato de Arquivo para Celular</label>
                     <div class="grid grid-cols-2 gap-2">
@@ -453,7 +424,6 @@
                     </div>
                 </div>
 
-                <!-- DOWNLOAD DIRETO NO CELULAR: STORIES (5s), VINHETA (8s) E SHOW (12s) -->
                 <div class="cmt-surface-alt border cmt-border rounded-xl p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold flex items-center gap-1.5">
@@ -489,7 +459,6 @@
                     </div>
                 </div>
 
-                <!-- Intensidade / Amplitude 3D -->
                 <div class="space-y-2">
                     <div class="flex items-center justify-between text-xs">
                         <label for="intensity-slider" class="font-semibold">Profundidade & Movimento 3D</label>
@@ -498,7 +467,6 @@
                     <input type="range" id="intensity-slider" min="20" max="100" value="75" class="w-full">
                 </div>
 
-                <!-- Paletas Cromáticas da Marca -->
                 <div class="space-y-2.5">
                     <label class="block text-xs font-semibold">Paleta Cromática da Cena</label>
                     <div id="palette-grid" class="grid grid-cols-2 gap-2">
@@ -506,7 +474,6 @@
                     </div>
                 </div>
 
-                <!-- Formato e Resolução de Vídeo -->
                 <div class="space-y-2">
                     <label class="block text-xs font-semibold">Enquadramento & Resolução</label>
                     <div class="grid grid-cols-2 gap-2">
@@ -522,7 +489,6 @@
                     </button>
                 </div>
 
-                <!-- Botões de Integração & Exportação -->
                 <div class="pt-3 border-t cmt-border space-y-2.5">
                     <button id="btn-export-video-aside" onclick="toggleWebMRecording()" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition shadow-md flex items-center justify-center gap-2">
                         <i class="fa-solid fa-video"></i>
@@ -547,7 +513,7 @@
         </button>
         <button onclick="scrollToSection('section-cenas')" class="flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-semibold cmt-text-secondary">
             <i class="fa-solid fa-layer-group text-sm"></i>
-            <span>Cenas</span>
+            <span>20 Cenas</span>
         </button>
         <button onclick="scrollToSection('section-controles')" class="flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-semibold cmt-text-secondary">
             <i class="fa-solid fa-sliders text-sm"></i>
@@ -563,11 +529,10 @@
         </button>
     </nav>
 
-    <!-- ==================== MODAL: INTEGRAR NO MEU SITE (GITHUB PAGES / HTML / PHP) ==================== -->
+    <!-- ==================== MODAL: INTEGRAR NO MEU SITE ==================== -->
     <div id="integrate-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
         <div class="cmt-surface border cmt-border rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
 
-            <!-- Cabeçalho Modal -->
             <div class="px-6 py-4 border-b cmt-border flex items-center justify-between">
                 <div>
                     <h3 class="font-display font-bold text-lg flex items-center gap-2">
@@ -582,7 +547,6 @@
                 </button>
             </div>
 
-            <!-- Abas de Integração -->
             <div class="px-6 pt-3 cmt-surface-alt border-b cmt-border flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap gap-1.5">
                     <button onclick="switchCodeTab('iframe')" id="code-tab-iframe" class="code-tab px-3.5 py-2 rounded-t-xl text-xs font-mono font-bold cmt-surface border-t border-x cmt-border">
@@ -604,67 +568,39 @@
                 </button>
             </div>
 
-            <!-- Área do Código -->
             <div class="p-4 sm:p-6 overflow-y-auto flex-grow bg-slate-950 text-slate-100">
                 <pre class="font-mono text-xs sm:text-[13px] leading-relaxed whitespace-pre-wrap"><code id="exported-code-block"></code></pre>
             </div>
         </div>
     </div>
 
-    <!-- ==================== NOTIFICAÇÕES TOAST ==================== -->
     <div id="toast-box" class="fixed bottom-20 lg:bottom-5 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- ==================== LÓGICA JAVASCRIPT DO ESTÚDIO ==================== -->
     <script>
         // =========================================================================
-        // 1. CENAS & PALETAS PERSONALIZADAS PARA CARLA MITER TECH
+        // 1. 20 CENAS & PALETAS PARA CARLA MITER TECH
         // =========================================================================
         const SCENES = [
-            {
-                id: 'nucleo-cmt',
-                code: '01',
-                name: 'Núcleo Tech Carla Miter 3D',
-                tech: 'WebGL • Three.js 3D',
-                engine: 'three',
-                defaultDuration: 8.0,
-                desc: 'Poliedro quântico com anéis orbitais giroscópicos e partículas luminosas interativas.'
-            },
-            {
-                id: 'cartao-digital',
-                code: '02',
-                name: 'Cartão Digital Interativo 3D',
-                tech: 'CSS3 3D • Reflexo Holográfico',
-                engine: 'css3d',
-                defaultDuration: 6.0,
-                desc: 'Cartão flutuante @carlamitertech com Sistemas Web, PWAs, Design & Contabilidade MEI.'
-            },
-            {
-                id: 'malha-dados',
-                code: '03',
-                name: 'Malha de Dados & Sistemas 3D',
-                tech: 'WebGL • Arquitetura Paramétrica',
-                engine: 'three',
-                defaultDuration: 10.0,
-                desc: 'Ondas cinéticas em matriz 3D representando fluxo de dados, APIs e automação.'
-            },
-            {
-                id: 'tipografia-3d',
-                code: '04',
-                name: 'Tipografia Cinética 3D',
-                tech: 'CSS3 3D • Camadas em Profundidade',
-                engine: 'css3d',
-                defaultDuration: 7.5,
-                desc: 'Extrusão tipográfica em camadas Z destacando CARLA MITER TECH e INOVAÇÃO DIGITAL.'
-            },
-            {
-                id: 'tunel-vinheta',
-                code: '05',
-                name: 'Túnel Geométrico & Vinheta',
-                tech: 'WebGL • Intro Reels & Stories',
-                engine: 'three',
-                defaultDuration: 5.0,
-                desc: 'Vinheta dinâmica de abertura pronta para vídeos curtos, Stories e apresentações.'
-            }
+            { id: 'nucleo-cmt', code: '01', name: 'Núcleo Tech Carla Miter 3D', tech: 'WebGL • Three.js 3D', engine: 'three', defaultDuration: 8.0, desc: 'Poliedro quântico com anéis orbitais giroscópicos e partículas luminosas.' },
+            { id: 'cartao-digital', code: '02', name: 'Cartão Digital Interativo 3D', tech: 'CSS3 3D • Reflexo Holográfico', engine: 'css3d', defaultDuration: 6.0, desc: 'Cartão flutuante @carlamitertech com Sistemas Web, PWAs, Design & MEI.' },
+            { id: 'malha-dados', code: '03', name: 'Malha de Dados & Sistemas 3D', tech: 'WebGL • Arquitetura Paramétrica', engine: 'three', defaultDuration: 10.0, desc: 'Ondas cinéticas em matriz 3D representando fluxo de dados e APIs.' },
+            { id: 'tipografia-3d', code: '04', name: 'Tipografia Cinética 3D', tech: 'CSS3 3D • Camadas em Profundidade', engine: 'css3d', defaultDuration: 7.5, desc: 'Extrusão tipográfica em camadas Z destacando CARLA MITER TECH.' },
+            { id: 'tunel-vinheta', code: '05', name: 'Túnel Geométrico & Vinheta', tech: 'WebGL • Intro Reels & Stories', engine: 'three', defaultDuration: 5.0, desc: 'Vinheta dinâmica de abertura pronta para vídeos curtos e Stories.' },
+            { id: 'giroscopio-orbital', code: '06', name: 'Giroscópio Orbital 3D', tech: 'WebGL • Anéis Concêntricos', engine: 'three', defaultDuration: 8.0, desc: 'Três aros em eixos independentes girando em sincronia com o ciclo.' },
+            { id: 'helice-dna', code: '07', name: 'Hélice Dupla de Código 3D', tech: 'WebGL • Estrutura Helicoidal', engine: 'three', defaultDuration: 9.0, desc: 'Duas cadeias espirais conectadas representando arquitetura digital.' },
+            { id: 'cubo-infinito', code: '08', name: 'Cubo Infinito Modular 3D', tech: 'WebGL • Geometria Aninhada', engine: 'three', defaultDuration: 7.0, desc: 'Cubos concêntricos em rotação alternada com núcleo central brilhante.' },
+            { id: 'ondas-som-3d', code: '09', name: 'Ondas de Áudio & Frequência 3D', tech: 'WebGL • Equalizador Espacial', engine: 'three', defaultDuration: 8.0, desc: 'Colunas tridimensionais pulsando em onda senoidal para trilhas e vinhetas.' },
+            { id: 'satelite-orbita', code: '10', name: 'Satélite & Órbita Digital 3D', tech: 'WebGL • Sistema Planetário', engine: 'three', defaultDuration: 10.0, desc: 'Esfera central com satélites em trajetórias inclinadas e trilhas.' },
+            { id: 'grade-quantica', code: '11', name: 'Grade Quântica Pulsante 3D', tech: 'WebGL • Matriz de Nós', engine: 'three', defaultDuration: 8.5, desc: 'Malha espacial em camadas com expansão rítmica de profundidade.' },
+            { id: 'piramide-prismatica', code: '12', name: 'Pirâmide Prismática 3D', tech: 'WebGL • Facetas Refletivas', engine: 'three', defaultDuration: 7.5, desc: 'Tetraedro central envolto por anel geométrico em rotação contínua.' },
+            { id: 'espiral-fibonacci', code: '13', name: 'Espiral de Fibonacci 3D', tech: 'WebGL • Proporção Áurea', engine: 'three', defaultDuration: 9.5, desc: 'Sequência de esferas distribuídas em espiral tridimensional.' },
+            { id: 'pendulo-harmonico', code: '14', name: 'Pêndulo Harmônico 3D', tech: 'WebGL • Movimento Oscilatório', engine: 'three', defaultDuration: 8.0, desc: 'Conjunto de esferas em fase progressiva criando ondas visuais.' },
+            { id: 'aneis-saturno', code: '15', name: 'Planeta & Anéis de Dados 3D', tech: 'WebGL • Disco Orbital', engine: 'three', defaultDuration: 9.0, desc: 'Núcleo esférico com múltiplos anéis de partículas e aros finos.' },
+            { id: 'matriz-blocos', code: '16', name: 'Matriz de Blocos Cinéticos 3D', tech: 'WebGL • Arquitetura em Grade', engine: 'three', defaultDuration: 8.0, desc: 'Blocos 3D que sobem e descem formando relevos digitais.' },
+            { id: 'vortice-luz', code: '17', name: 'Vórtice de Luz & Partículas 3D', tech: 'WebGL • Fluxo Espiral', engine: 'three', defaultDuration: 6.5, desc: 'Partículas em espiral convergindo para o centro em alta velocidade.' },
+            { id: 'badge-pwa-3d', code: '18', name: 'Badge PWAs & Sistemas 3D', tech: 'CSS3 3D • Selo Interativo', engine: 'css3d', defaultDuration: 6.0, desc: 'Selo interativo destacando Sites, Landing Pages, PWAs e Sistemas Web.' },
+            { id: 'radar-rede-3d', code: '19', name: 'Radar de Conexões 3D', tech: 'WebGL • Varredura Espacial', engine: 'three', defaultDuration: 8.5, desc: 'Anéis de varredura e pontos periféricos em movimento circular.' },
+            { id: 'chamada-reels-3d', code: '20', name: 'Chamada Reels & Stories 3D', tech: 'CSS3 3D • CTA @carlamitertech', engine: 'css3d', defaultDuration: 5.0, desc: 'Card de chamada para ação rápido ideal para Stories e Reels de 5 segundos.' }
         ];
 
         const PALETTES = [
@@ -681,9 +617,9 @@
             theme: 'dark-tech',
             activeSceneId: 'nucleo-cmt',
             activePaletteId: 'cmt-purple',
-            duration: 8.0,          // Rigorosamente entre 5.0 e 12.0 segundos
+            duration: 8.0,
             exportSlug: 'vinheta',
-            videoFormat: 'mp4',     // 'mp4' ou 'webm'
+            videoFormat: 'mp4',
             isConverting: false,
             elapsed: 0.0,
             isPlaying: true,
@@ -712,7 +648,7 @@
         let ffmpegInstance = null;
 
         // =========================================================================
-        // 3. INICIALIZAÇÃO
+        // 3. INICIALIZAÇÃO & TOASTS
         // =========================================================================
         function initStudio() {
             renderSceneSelector();
@@ -739,7 +675,7 @@
         }
 
         // =========================================================================
-        // 4. TEMAS VISUAIS & NAVEGAÇÃO MOBILE
+        // 4. TEMAS, NAVEGAÇÃO & WHATSAPP
         // =========================================================================
         function setAppTheme(themeName) {
             studio.theme = themeName;
@@ -773,7 +709,7 @@
         }
 
         // =========================================================================
-        // 5. RENDERIZAÇÃO DE LISTAS (CENAS & PALETAS)
+        // 5. SELETORES DE CENAS (20) & PALETAS
         // =========================================================================
         function renderSceneSelector() {
             const container = document.getElementById('scenes-list');
@@ -781,19 +717,19 @@
                 const active = sc.id === studio.activeSceneId;
                 return `
                 <button onclick="selectScene('${sc.id}')"
-                        class="w-full text-left p-3 rounded-xl border transition-all ${active
+                        class="w-full text-left p-2.5 rounded-xl border transition-all ${active
                             ? 'cmt-surface-alt border-purple-500/70 shadow-sm'
                             : 'cmt-surface cmt-border hover:opacity-85'}">
-                    <div class="flex items-center justify-between mb-1">
+                    <div class="flex items-center justify-between mb-0.5">
                         <span class="font-mono text-[11px] font-bold ${active ? 'cmt-accent-text' : 'cmt-text-muted'}">
                             ${sc.code} • ${sc.defaultDuration.toFixed(1)}s
                         </span>
-                        <span class="text-[10px] px-2 py-0.5 rounded cmt-surface-alt border cmt-border font-mono">
+                        <span class="text-[10px] px-1.5 py-0.5 rounded cmt-surface-alt border cmt-border font-mono">
                             ${sc.engine === 'three' ? 'WebGL 3D' : 'CSS 3D'}
                         </span>
                     </div>
-                    <h3 class="font-display font-bold text-sm">${sc.name}</h3>
-                    <p class="text-[11px] cmt-text-secondary line-clamp-2 mt-0.5 leading-relaxed">${sc.desc}</p>
+                    <h3 class="font-display font-bold text-xs sm:text-sm">${sc.name}</h3>
+                    <p class="text-[11px] cmt-text-secondary line-clamp-2 mt-0.5 leading-snug">${sc.desc}</p>
                 </button>
                 `;
             }).join('');
@@ -819,7 +755,7 @@
         }
 
         // =========================================================================
-        // 6. MOTOR 3D (THREE.JS + CSS3 3D)
+        // 6. MOTOR 3D (20 CENAS EM THREE.JS + CSS3 3D)
         // =========================================================================
         function initThreeEngine() {
             const canvas = document.getElementById('three-canvas');
@@ -858,6 +794,7 @@
         }
 
         function clearSceneGroup() {
+            sceneObjects = { light1: sceneObjects.light1, light2: sceneObjects.light2 };
             while (sceneGroup.children.length > 0) {
                 const obj = sceneGroup.children[0];
                 if (obj.geometry) obj.geometry.dispose();
@@ -886,54 +823,53 @@
                 threeCanvas.classList.remove('hidden');
                 cssStage.classList.add('hidden');
 
-                if (currentScene.id === 'nucleo-cmt') buildNucleoCMT(palette);
-                else if (currentScene.id === 'malha-dados') buildMalhaDados(palette);
-                else if (currentScene.id === 'tunel-vinheta') buildTunelVinheta(palette);
+                switch (currentScene.id) {
+                    case 'nucleo-cmt': buildNucleoCMT(palette); break;
+                    case 'malha-dados': buildMalhaDados(palette); break;
+                    case 'tunel-vinheta': buildTunelVinheta(palette); break;
+                    case 'giroscopio-orbital': buildGiroscopioOrbital(palette); break;
+                    case 'helice-dna': buildHeliceDNA(palette); break;
+                    case 'cubo-infinito': buildCuboInfinito(palette); break;
+                    case 'ondas-som-3d': buildOndasSom3D(palette); break;
+                    case 'satelite-orbita': buildSateliteOrbita(palette); break;
+                    case 'grade-quantica': buildGradeQuantica(palette); break;
+                    case 'piramide-prismatica': buildPiramidePrismatica(palette); break;
+                    case 'espiral-fibonacci': buildEspiralFibonacci(palette); break;
+                    case 'pendulo-harmonico': buildPenduloHarmonico(palette); break;
+                    case 'aneis-saturno': buildAneisSaturno(palette); break;
+                    case 'matriz-blocos': buildMatrizBlocos(palette); break;
+                    case 'vortice-luz': buildVorticeLuz(palette); break;
+                    case 'radar-rede-3d': buildRadarRede3D(palette); break;
+                    default: buildNucleoCMT(palette);
+                }
             } else {
                 threeCanvas.classList.add('hidden');
                 cssStage.classList.remove('hidden');
 
                 if (currentScene.id === 'cartao-digital') buildCartaoDigitalCSS3D(cssStage, palette);
                 else if (currentScene.id === 'tipografia-3d') buildTipografiaCSS3D(cssStage, palette);
+                else if (currentScene.id === 'badge-pwa-3d') buildBadgePwaCSS3D(cssStage, palette);
+                else if (currentScene.id === 'chamada-reels-3d') buildChamadaReelsCSS3D(cssStage, palette);
             }
         }
 
         function buildNucleoCMT(palette) {
-            const coreGeo = new THREE.IcosahedronGeometry(2.05, 1);
-            const coreMat = new THREE.MeshStandardMaterial({
-                color: palette.hex1,
-                metalness: 0.35,
-                roughness: 0.2,
-                wireframe: true
-            });
-            const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-
-            const innerGeo = new THREE.OctahedronGeometry(1.15, 0);
-            const innerMat = new THREE.MeshStandardMaterial({
-                color: palette.hex2,
-                emissive: palette.hex2,
-                emissiveIntensity: 0.45,
-                roughness: 0.15
-            });
-            const innerMesh = new THREE.Mesh(innerGeo, innerMat);
-
-            const ring1 = new THREE.Mesh(
-                new THREE.TorusGeometry(3.05, 0.045, 16, 100),
-                new THREE.MeshBasicMaterial({ color: palette.hex1 })
+            const coreMesh = new THREE.Mesh(
+                new THREE.IcosahedronGeometry(2.05, 1),
+                new THREE.MeshStandardMaterial({ color: palette.hex1, metalness: 0.35, roughness: 0.2, wireframe: true })
             );
-
-            const ring2 = new THREE.Mesh(
-                new THREE.TorusGeometry(3.55, 0.035, 16, 100),
-                new THREE.MeshBasicMaterial({ color: palette.hex2 })
+            const innerMesh = new THREE.Mesh(
+                new THREE.OctahedronGeometry(1.15, 0),
+                new THREE.MeshStandardMaterial({ color: palette.hex2, emissive: palette.hex2, emissiveIntensity: 0.45, roughness: 0.15 })
             );
+            const ring1 = new THREE.Mesh(new THREE.TorusGeometry(3.05, 0.045, 16, 100), new THREE.MeshBasicMaterial({ color: palette.hex1 }));
+            const ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.55, 0.035, 16, 100), new THREE.MeshBasicMaterial({ color: palette.hex2 }));
             ring2.rotation.x = Math.PI / 3;
 
             const partCount = 180;
-            const partGeo = new THREE.BufferGeometry();
             const positions = new Float32Array(partCount * 3);
-            for (let i = 0; i < partCount * 3; i++) {
-                positions[i] = (Math.random() - 0.5) * 11;
-            }
+            for (let i = 0; i < partCount * 3; i++) positions[i] = (Math.random() - 0.5) * 11;
+            const partGeo = new THREE.BufferGeometry();
             partGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
             const particles = new THREE.Points(partGeo, new THREE.PointsMaterial({ color: palette.hex1, size: 0.075 }));
 
@@ -946,7 +882,6 @@
                 <div id="css3d-world-card" class="css3d-world relative w-full max-w-[360px] min-h-[215px] sm:min-h-[228px] rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-3 border border-white/25 shadow-2xl overflow-hidden text-white"
                      style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #3b0764 100%); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.65);">
                     <div id="holo-glare" class="holo-sheen absolute inset-0 pointer-events-none"></div>
-
                     <div class="relative z-10 flex items-center justify-between gap-2 min-w-0" style="transform: translateZ(26px);">
                         <div class="flex items-center gap-2 min-w-0">
                             <span class="w-7 h-7 shrink-0 rounded-lg flex items-center justify-center font-display font-extrabold text-xs text-white" style="background:${palette.primary}">CM</span>
@@ -954,14 +889,12 @@
                         </div>
                         <span class="px-2 py-0.5 shrink-0 rounded-full bg-white/10 font-mono text-[10px]" id="css-card-timer">0.0s</span>
                     </div>
-
                     <div class="relative z-10 min-w-0" style="transform: translateZ(42px);">
                         <h3 class="font-display font-extrabold text-lg sm:text-2xl tracking-tight text-white leading-tight truncate">CARLA MITER TECH</h3>
                         <p class="text-[11px] text-slate-200 mt-1.5 leading-snug break-words">
                             Sistemas Web • PWAs • Design & Contabilidade MEI
                         </p>
                     </div>
-
                     <div class="relative z-10 flex items-center justify-between gap-2 text-[10px] font-mono text-slate-300 border-t border-white/15 pt-2.5 min-w-0" style="transform: translateZ(20px);">
                         <span class="truncate">PORTFÓLIO INTERATIVO 3D</span>
                         <span class="shrink-0" style="color:${palette.secondary}">● 60 FPS</span>
@@ -975,7 +908,6 @@
             const gridSize = 12;
             const spacing = 0.65;
             const geo = new THREE.SphereGeometry(0.13, 16, 16);
-
             for (let x = 0; x < gridSize; x++) {
                 for (let z = 0; z < gridSize; z++) {
                     const ratio = (x + z) / (gridSize * 2);
@@ -1008,30 +940,244 @@
                     </div>
                 `;
             }).join('');
-
-            container.innerHTML = `
-                <div id="css3d-world-typo" class="css3d-world relative w-full max-w-[400px] h-52 flex items-center justify-center">
-                    ${layerHtml}
-                </div>
-            `;
+            container.innerHTML = `<div id="css3d-world-typo" class="css3d-world relative w-full max-w-[400px] h-52 flex items-center justify-center">${layerHtml}</div>`;
         }
 
         function buildTunelVinheta(palette) {
             const rings = [];
             const count = 18;
             for (let i = 0; i < count; i++) {
-                const geo = new THREE.TorusGeometry(2.6, 0.055, 6, 6);
-                const mat = new THREE.MeshBasicMaterial({
-                    color: i % 2 === 0 ? palette.hex1 : palette.hex2,
-                    transparent: true,
-                    opacity: 0.9
-                });
-                const mesh = new THREE.Mesh(geo, mat);
+                const mesh = new THREE.Mesh(
+                    new THREE.TorusGeometry(2.6, 0.055, 6, 6),
+                    new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? palette.hex1 : palette.hex2, transparent: true, opacity: 0.9 })
+                );
                 mesh.position.z = -i * 1.4;
                 sceneGroup.add(mesh);
                 rings.push({ mesh, index: i });
             }
             sceneObjects.tunnelRings = rings;
+        }
+
+        function buildGiroscopioOrbital(palette) {
+            const g1 = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.05, 16, 90), new THREE.MeshStandardMaterial({ color: palette.hex1, emissive: palette.hex1, emissiveIntensity: 0.25 }));
+            const g2 = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.05, 16, 90), new THREE.MeshStandardMaterial({ color: palette.hex2, emissive: palette.hex2, emissiveIntensity: 0.25 }));
+            const g3 = new THREE.Mesh(new THREE.TorusGeometry(1.8, 0.05, 16, 90), new THREE.MeshStandardMaterial({ color: palette.hex1, emissive: palette.hex1, emissiveIntensity: 0.35 }));
+            const center = new THREE.Mesh(new THREE.SphereGeometry(0.65, 24, 24), new THREE.MeshStandardMaterial({ color: palette.hex2, emissive: palette.hex2, emissiveIntensity: 0.5 }));
+            sceneGroup.add(g1, g2, g3, center);
+            sceneObjects.gyro = { g1, g2, g3, center };
+        }
+
+        function buildHeliceDNA(palette) {
+            const rungs = [];
+            const count = 24;
+            const sphereGeo = new THREE.SphereGeometry(0.14, 14, 14);
+            for (let i = 0; i < count; i++) {
+                const y = (i - count / 2) * 0.28;
+                const s1 = new THREE.Mesh(sphereGeo, new THREE.MeshStandardMaterial({ color: palette.hex1, emissive: palette.hex1, emissiveIntensity: 0.35 }));
+                const s2 = new THREE.Mesh(sphereGeo, new THREE.MeshStandardMaterial({ color: palette.hex2, emissive: palette.hex2, emissiveIntensity: 0.35 }));
+                sceneGroup.add(s1, s2);
+                rungs.push({ s1, s2, y, idx: i });
+            }
+            sceneObjects.dna = rungs;
+        }
+
+        function buildCuboInfinito(palette) {
+            const cubes = [];
+            const sizes = [3.6, 2.5, 1.5];
+            sizes.forEach((sz, idx) => {
+                const mesh = new THREE.Mesh(
+                    new THREE.BoxGeometry(sz, sz, sz),
+                    new THREE.MeshStandardMaterial({ color: idx % 2 === 0 ? palette.hex1 : palette.hex2, wireframe: true })
+                );
+                sceneGroup.add(mesh);
+                cubes.push({ mesh, idx });
+            });
+            sceneObjects.cubes = cubes;
+        }
+
+        function buildOndasSom3D(palette) {
+            const bars = [];
+            const count = 24;
+            const geo = new THREE.BoxGeometry(0.24, 1, 0.24);
+            for (let i = 0; i < count; i++) {
+                const mat = new THREE.MeshStandardMaterial({
+                    color: i % 2 === 0 ? palette.hex1 : palette.hex2,
+                    emissive: i % 2 === 0 ? palette.hex1 : palette.hex2,
+                    emissiveIntensity: 0.3
+                });
+                const mesh = new THREE.Mesh(geo, mat);
+                mesh.position.x = (i - count / 2 + 0.5) * 0.36;
+                sceneGroup.add(mesh);
+                bars.push({ mesh, idx: i });
+            }
+            sceneObjects.bars = bars;
+        }
+
+        function buildSateliteOrbita(palette) {
+            const planet = new THREE.Mesh(
+                new THREE.SphereGeometry(1.35, 32, 32),
+                new THREE.MeshStandardMaterial({ color: palette.hex1, wireframe: true })
+            );
+            const sat1 = new THREE.Mesh(new THREE.OctahedronGeometry(0.35, 0), new THREE.MeshStandardMaterial({ color: palette.hex2, emissive: palette.hex2, emissiveIntensity: 0.5 }));
+            const sat2 = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.45), new THREE.MeshStandardMaterial({ color: palette.hex1, emissive: palette.hex1, emissiveIntensity: 0.5 }));
+            const orbit = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.02, 12, 100), new THREE.MeshBasicMaterial({ color: palette.hex2, transparent: true, opacity: 0.5 }));
+            orbit.rotation.x = Math.PI / 2.6;
+            sceneGroup.add(planet, sat1, sat2, orbit);
+            sceneObjects.satellite = { planet, sat1, sat2, orbit };
+        }
+
+        function buildGradeQuantica(palette) {
+            const items = [];
+            const n = 5;
+            const geo = new THREE.OctahedronGeometry(0.22, 0);
+            for (let x = 0; x < n; x++) {
+                for (let y = 0; y < n; y++) {
+                    for (let z = 0; z < 2; z++) {
+                        const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+                            color: (x + y + z) % 2 === 0 ? palette.hex1 : palette.hex2,
+                            emissive: (x + y + z) % 2 === 0 ? palette.hex1 : palette.hex2,
+                            emissiveIntensity: 0.3
+                        }));
+                        mesh.position.set((x - 2) * 1.1, (y - 2) * 1.1, (z - 0.5) * 1.8);
+                        sceneGroup.add(mesh);
+                        items.push({ mesh, x, y, z });
+                    }
+                }
+            }
+            sceneObjects.quantum = items;
+        }
+
+        function buildPiramidePrismatica(palette) {
+            const pyr = new THREE.Mesh(new THREE.ConeGeometry(2.2, 3.2, 4), new THREE.MeshStandardMaterial({ color: palette.hex1, wireframe: true }));
+            const halo = new THREE.Mesh(new THREE.TorusGeometry(2.9, 0.05, 16, 80), new THREE.MeshStandardMaterial({ color: palette.hex2, emissive: palette.hex2, emissiveIntensity: 0.4 }));
+            halo.rotation.x = Math.PI / 2;
+            sceneGroup.add(pyr, halo);
+            sceneObjects.pyramid = { pyr, halo };
+        }
+
+        function buildEspiralFibonacci(palette) {
+            const pts = [];
+            const count = 48;
+            const geo = new THREE.SphereGeometry(0.12, 12, 12);
+            for (let i = 0; i < count; i++) {
+                const t = i / count;
+                const angle = i * 0.65;
+                const r = 0.4 + t * 3.2;
+                const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+                    color: i % 2 === 0 ? palette.hex1 : palette.hex2,
+                    emissive: i % 2 === 0 ? palette.hex1 : palette.hex2,
+                    emissiveIntensity: 0.35
+                }));
+                mesh.position.set(Math.cos(angle) * r, (t - 0.5) * 3.5, Math.sin(angle) * r);
+                sceneGroup.add(mesh);
+                pts.push({ mesh, angle, r, t });
+            }
+            sceneObjects.spiral = pts;
+        }
+
+        function buildPenduloHarmonico(palette) {
+            const bobs = [];
+            const count = 11;
+            const geo = new THREE.SphereGeometry(0.22, 16, 16);
+            for (let i = 0; i < count; i++) {
+                const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+                    color: i % 2 === 0 ? palette.hex1 : palette.hex2,
+                    emissive: i % 2 === 0 ? palette.hex1 : palette.hex2,
+                    emissiveIntensity: 0.35
+                }));
+                mesh.position.y = (i - 5) * 0.45;
+                sceneGroup.add(mesh);
+                bobs.push({ mesh, i });
+            }
+            sceneObjects.pendulum = bobs;
+        }
+
+        function buildAneisSaturno(palette) {
+            const sphere = new THREE.Mesh(new THREE.IcosahedronGeometry(1.3, 2), new THREE.MeshStandardMaterial({ color: palette.hex1, emissive: palette.hex1, emissiveIntensity: 0.25 }));
+            const rings = [];
+            [2.1, 2.7, 3.3].forEach((rad, i) => {
+                const rMesh = new THREE.Mesh(
+                    new THREE.TorusGeometry(rad, 0.035, 12, 100),
+                    new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? palette.hex2 : palette.hex1 })
+                );
+                rMesh.rotation.x = Math.PI / 2.4;
+                sceneGroup.add(rMesh);
+                rings.push(rMesh);
+            });
+            sceneGroup.add(sphere);
+            sceneObjects.saturn = { sphere, rings };
+        }
+
+        function buildMatrizBlocos(palette) {
+            const blocks = [];
+            const n = 7;
+            const geo = new THREE.BoxGeometry(0.55, 0.55, 0.55);
+            for (let x = 0; x < n; x++) {
+                for (let z = 0; z < n; z++) {
+                    const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+                        color: (x + z) % 2 === 0 ? palette.hex1 : palette.hex2
+                    }));
+                    mesh.position.set((x - 3) * 0.85, 0, (z - 3) * 0.85);
+                    sceneGroup.add(mesh);
+                    blocks.push({ mesh, x, z });
+                }
+            }
+            sceneObjects.blocks = blocks;
+        }
+
+        function buildVorticeLuz(palette) {
+            const count = 240;
+            const positions = new Float32Array(count * 3);
+            for (let i = 0; i < count; i++) {
+                const ang = i * 0.35;
+                const rad = 0.5 + (i / count) * 4.5;
+                positions[i * 3] = Math.cos(ang) * rad;
+                positions[i * 3 + 1] = ((i / count) - 0.5) * 5;
+                positions[i * 3 + 2] = Math.sin(ang) * rad;
+            }
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: palette.hex2, size: 0.11 }));
+            sceneGroup.add(pts);
+            sceneObjects.vortex = pts;
+        }
+
+        function buildRadarRede3D(palette) {
+            const circle1 = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.03, 12, 100), new THREE.MeshBasicMaterial({ color: palette.hex1 }));
+            const circle2 = new THREE.Mesh(new THREE.TorusGeometry(1.8, 0.03, 12, 100), new THREE.MeshBasicMaterial({ color: palette.hex2 }));
+            const nodes = [];
+            for (let i = 0; i < 8; i++) {
+                const a = (i / 8) * Math.PI * 2;
+                const m = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 12), new THREE.MeshStandardMaterial({ color: palette.hex2, emissive: palette.hex2, emissiveIntensity: 0.4 }));
+                m.position.set(Math.cos(a) * 3.2, Math.sin(a) * 3.2, 0);
+                sceneGroup.add(m);
+                nodes.push(m);
+            }
+            sceneGroup.add(circle1, circle2);
+            sceneObjects.radar = { circle1, circle2, nodes };
+        }
+
+        function buildBadgePwaCSS3D(container, palette) {
+            container.innerHTML = `
+                <div id="css3d-world-badge" class="css3d-world w-full max-w-[360px] rounded-3xl p-6 border border-white/20 shadow-2xl text-white text-center space-y-3"
+                     style="background: linear-gradient(145deg, #090d16, #1e1b4b);">
+                    <span class="inline-block px-3 py-1 rounded-full font-mono text-[11px] font-bold" style="background:${palette.primary}">PWAs & SISTEMAS WEB</span>
+                    <h3 class="font-display font-extrabold text-2xl tracking-tight">CARLA MITER TECH</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed">Sites rápidos, apps instaláveis e design moderno para o seu negócio crescer.</p>
+                    <div class="font-mono text-[11px]" style="color:${palette.secondary}">@carlamitertech</div>
+                </div>
+            `;
+        }
+
+        function buildChamadaReelsCSS3D(container, palette) {
+            container.innerHTML = `
+                <div id="css3d-world-reels" class="css3d-world w-full max-w-[350px] rounded-3xl p-6 border border-white/20 shadow-2xl text-white text-center space-y-3"
+                     style="background: linear-gradient(135deg, #1f0936, #4c0519);">
+                    <span class="font-mono text-[11px] font-bold tracking-widest uppercase" style="color:${palette.secondary}">REELS & STORIES 3D</span>
+                    <h3 class="font-display font-extrabold text-2xl leading-tight">DESTAQUE SUA MARCA</h3>
+                    <p class="text-xs text-slate-200">Animações de 5 a 12 segundos feitas por <strong class="text-white">@carlamitertech</strong>.</p>
+                </div>
+            `;
         }
 
         // =========================================================================
@@ -1081,34 +1227,152 @@
 
             if (currentScene.engine === 'three') {
                 sceneGroup.rotation.x = studio.cameraRotX + Math.sin(angle) * 0.14 * amp;
-                sceneGroup.rotation.y = studio.cameraRotY + angle;
+                sceneGroup.rotation.y = studio.cameraRotY + angle * 0.5;
 
-                if (currentScene.id === 'nucleo-cmt' && sceneObjects.nucleo) {
-                    const { coreMesh, innerMesh, ring1, ring2, particles } = sceneObjects.nucleo;
-                    const pulse = 1 + wave * 0.18 * amp;
-                    coreMesh.scale.set(pulse, pulse, pulse);
-                    innerMesh.rotation.y = -angle * 2;
-                    innerMesh.rotation.x = angle;
-                    ring1.rotation.x = angle;
-                    ring1.rotation.y = angle * 0.5;
-                    ring2.rotation.y = -angle;
-                    particles.rotation.y = angle * 0.5;
-                }
-                else if (currentScene.id === 'malha-dados' && sceneObjects.waveNodes) {
-                    sceneObjects.waveNodes.forEach(({ mesh, gx, gz }) => {
-                        const dist = Math.sqrt((gx - 5.5) ** 2 + (gz - 5.5) ** 2);
-                        mesh.position.y = Math.sin(angle * 2 - dist * 0.65) * 1.35 * amp;
-                        const s = 0.8 + (mesh.position.y + 1.35) * 0.22;
-                        mesh.scale.set(s, s, s);
-                    });
-                }
-                else if (currentScene.id === 'tunel-vinheta' && sceneObjects.tunnelRings) {
-                    const totalDepth = 18 * 1.4;
-                    sceneObjects.tunnelRings.forEach(({ mesh, index }) => {
-                        const offset = ((index * 1.4) + progress * totalDepth * 2) % totalDepth;
-                        mesh.position.z = -totalDepth + offset + 3;
-                        mesh.rotation.z = angle + index * 0.25 * amp;
-                    });
+                switch (currentScene.id) {
+                    case 'nucleo-cmt':
+                        if (sceneObjects.nucleo) {
+                            const { coreMesh, innerMesh, ring1, ring2, particles } = sceneObjects.nucleo;
+                            const pulse = 1 + wave * 0.18 * amp;
+                            coreMesh.scale.set(pulse, pulse, pulse);
+                            innerMesh.rotation.y = -angle * 2;
+                            innerMesh.rotation.x = angle;
+                            ring1.rotation.x = angle;
+                            ring1.rotation.y = angle * 0.5;
+                            ring2.rotation.y = -angle;
+                            particles.rotation.y = angle * 0.5;
+                        }
+                        break;
+                    case 'malha-dados':
+                        if (sceneObjects.waveNodes) {
+                            sceneObjects.waveNodes.forEach(({ mesh, gx, gz }) => {
+                                const dist = Math.sqrt((gx - 5.5) ** 2 + (gz - 5.5) ** 2);
+                                mesh.position.y = Math.sin(angle * 2 - dist * 0.65) * 1.35 * amp;
+                                const s = 0.8 + (mesh.position.y + 1.35) * 0.22;
+                                mesh.scale.set(s, s, s);
+                            });
+                        }
+                        break;
+                    case 'tunel-vinheta':
+                        if (sceneObjects.tunnelRings) {
+                            const totalDepth = 18 * 1.4;
+                            sceneObjects.tunnelRings.forEach(({ mesh, index }) => {
+                                const offset = ((index * 1.4) + progress * totalDepth * 2) % totalDepth;
+                                mesh.position.z = -totalDepth + offset + 3;
+                                mesh.rotation.z = angle + index * 0.25 * amp;
+                            });
+                        }
+                        break;
+                    case 'giroscopio-orbital':
+                        if (sceneObjects.gyro) {
+                            sceneObjects.gyro.g1.rotation.x = angle;
+                            sceneObjects.gyro.g1.rotation.y = angle * 0.5;
+                            sceneObjects.gyro.g2.rotation.y = angle * 1.5;
+                            sceneObjects.gyro.g2.rotation.z = angle * 0.7;
+                            sceneObjects.gyro.g3.rotation.x = -angle * 2;
+                        }
+                        break;
+                    case 'helice-dna':
+                        if (sceneObjects.dna) {
+                            sceneObjects.dna.forEach(({ s1, s2, y, idx }) => {
+                                const a = angle * 2 + idx * 0.35;
+                                const r = 1.6 * amp + 0.6;
+                                s1.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
+                                s2.position.set(Math.cos(a + Math.PI) * r, y, Math.sin(a + Math.PI) * r);
+                            });
+                        }
+                        break;
+                    case 'cubo-infinito':
+                        if (sceneObjects.cubes) {
+                            sceneObjects.cubes.forEach(({ mesh, idx }) => {
+                                const dir = idx % 2 === 0 ? 1 : -1;
+                                mesh.rotation.x = angle * dir * (1 + idx * 0.3);
+                                mesh.rotation.y = angle * dir;
+                            });
+                        }
+                        break;
+                    case 'ondas-som-3d':
+                        if (sceneObjects.bars) {
+                            sceneObjects.bars.forEach(({ mesh, idx }) => {
+                                const hVal = Math.max(0.25, (Math.sin(angle * 3 + idx * 0.55) * 0.5 + 0.5) * 3.4 * amp + 0.4);
+                                mesh.scale.y = hVal;
+                            });
+                        }
+                        break;
+                    case 'satelite-orbita':
+                        if (sceneObjects.satellite) {
+                            sceneObjects.satellite.planet.rotation.y = angle * 2;
+                            sceneObjects.satellite.sat1.position.set(Math.cos(angle * 2) * 3.2, Math.sin(angle * 2) * 0.8, Math.sin(angle * 2) * 3.2);
+                            sceneObjects.satellite.sat2.position.set(Math.cos(angle * 2 + Math.PI) * 3.2, -Math.sin(angle * 2) * 0.8, Math.sin(angle * 2 + Math.PI) * 3.2);
+                        }
+                        break;
+                    case 'grade-quantica':
+                        if (sceneObjects.quantum) {
+                            sceneObjects.quantum.forEach(({ mesh, x, y, z }) => {
+                                const sc = 0.65 + (Math.sin(angle * 2 + (x + y + z) * 0.5) * 0.5 + 0.5) * 0.85 * amp;
+                                mesh.scale.set(sc, sc, sc);
+                                mesh.rotation.y = angle;
+                            });
+                        }
+                        break;
+                    case 'piramide-prismatica':
+                        if (sceneObjects.pyramid) {
+                            sceneObjects.pyramid.pyr.rotation.y = angle * 2;
+                            sceneObjects.pyramid.halo.rotation.z = -angle * 1.5;
+                            sceneObjects.pyramid.halo.rotation.y = angle;
+                        }
+                        break;
+                    case 'espiral-fibonacci':
+                        if (sceneObjects.spiral) {
+                            sceneObjects.spiral.forEach(({ mesh, angle: baseA, r, t }) => {
+                                const a = baseA + angle * 2;
+                                mesh.position.x = Math.cos(a) * r;
+                                mesh.position.z = Math.sin(a) * r;
+                                mesh.position.y = (t - 0.5) * 3.5 + wave * 0.35 * amp;
+                            });
+                        }
+                        break;
+                    case 'pendulo-harmonico':
+                        if (sceneObjects.pendulum) {
+                            sceneObjects.pendulum.forEach(({ mesh, i }) => {
+                                mesh.position.x = Math.sin(angle * 2 + i * 0.35) * 2.6 * amp;
+                            });
+                        }
+                        break;
+                    case 'aneis-saturno':
+                        if (sceneObjects.saturn) {
+                            sceneObjects.saturn.sphere.rotation.y = angle * 2;
+                            sceneObjects.saturn.rings.forEach((rMesh, idx) => {
+                                rMesh.rotation.z = angle * (idx % 2 === 0 ? 1 : -1) * (1 + idx * 0.25);
+                            });
+                        }
+                        break;
+                    case 'matriz-blocos':
+                        if (sceneObjects.blocks) {
+                            sceneObjects.blocks.forEach(({ mesh, x, z }) => {
+                                mesh.position.y = Math.cos(angle * 2 + (x - z) * 0.5) * 1.1 * amp;
+                                mesh.rotation.x = angle;
+                            });
+                        }
+                        break;
+                    case 'vortice-luz':
+                        if (sceneObjects.vortex) {
+                            sceneObjects.vortex.rotation.y = angle * 3;
+                            const s = 0.85 + wave * 0.2 * amp;
+                            sceneObjects.vortex.scale.set(s, s, s);
+                        }
+                        break;
+                    case 'radar-rede-3d':
+                        if (sceneObjects.radar) {
+                            sceneObjects.radar.circle1.rotation.z = angle;
+                            sceneObjects.radar.circle2.rotation.z = -angle * 2;
+                            sceneObjects.radar.nodes.forEach((n, i) => {
+                                const a = (i / 8) * Math.PI * 2 + angle;
+                                n.position.x = Math.cos(a) * 3.2;
+                                n.position.y = Math.sin(a) * 3.2;
+                            });
+                        }
+                        break;
                 }
 
                 renderer.render(scene, camera);
@@ -1123,6 +1387,12 @@
                 } else if (currentScene.id === 'tipografia-3d') {
                     const typo = document.getElementById('css3d-world-typo');
                     if (typo) typo.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+                } else if (currentScene.id === 'badge-pwa-3d') {
+                    const badge = document.getElementById('css3d-world-badge');
+                    if (badge) badge.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${1 + wave * 0.03 * amp})`;
+                } else if (currentScene.id === 'chamada-reels-3d') {
+                    const reels = document.getElementById('css3d-world-reels');
+                    if (reels) reels.style.transform = `rotateX(${rotX * 0.8}deg) rotateY(${rotY * 0.9}deg) translateY(${wave * 8 * amp}px)`;
                 }
             }
         }
@@ -1174,10 +1444,9 @@
                 const dw = srcCanvas.width * scale;
                 const dh = srcCanvas.height * scale;
                 exportCtx.drawImage(srcCanvas, (w - dw) / 2, (h - dh) / 2, dw, dh);
-            } else if (currentScene.id === 'cartao-digital') {
+            } else {
                 exportCtx.save();
                 exportCtx.translate(w / 2, h / 2);
-
                 const isVertical = h > w;
                 const cardW = isVertical ? Math.min(w * 0.84, 620) : Math.min(w * 0.58, 720);
                 const cardH = Math.max(240, cardW * 0.62);
@@ -1204,7 +1473,6 @@
                 exportCtx.strokeStyle = palette.primary;
                 exportCtx.stroke();
 
-                // Topo: @carlamitertech + timer
                 const handleFontSize = Math.max(14, Math.round(cardW * 0.032));
                 exportCtx.textAlign = 'left';
                 exportCtx.textBaseline = 'top';
@@ -1217,22 +1485,29 @@
                 exportCtx.font = `600 ${Math.max(12, Math.round(cardW * 0.026))}px "JetBrains Mono", monospace`;
                 exportCtx.fillText(`${studio.elapsed.toFixed(1)}s`, leftX + innerW, topY + 2, innerW * 0.25);
 
-                // Centro: Título e descrição dentro da área útil do cartão
                 const titleFontSize = Math.max(22, Math.round(cardW * 0.062));
                 const descFontSize = Math.max(13, Math.round(cardW * 0.029));
                 const centerBlockY = -Math.round(titleFontSize * 0.45);
+
+                const headline = currentScene.id === 'chamada-reels-3d'
+                    ? 'DESTAQUE SUA MARCA'
+                    : (currentScene.id === 'badge-pwa-3d' ? 'PWAs & SISTEMAS WEB' : 'CARLA MITER TECH');
+                const subline = currentScene.id === 'chamada-reels-3d'
+                    ? 'Animações 3D de 5 a 12s • @carlamitertech'
+                    : (currentScene.id === 'badge-pwa-3d'
+                        ? 'Sites, Landing Pages, PWAs & Apps Sob Medida'
+                        : 'Sistemas Web • PWAs • Design & Contabilidade MEI');
 
                 exportCtx.textAlign = 'left';
                 exportCtx.textBaseline = 'alphabetic';
                 exportCtx.fillStyle = '#ffffff';
                 exportCtx.font = `800 ${titleFontSize}px "Space Grotesk", sans-serif`;
-                exportCtx.fillText('CARLA MITER TECH', leftX, centerBlockY, innerW);
+                exportCtx.fillText(headline, leftX, centerBlockY, innerW);
 
                 exportCtx.fillStyle = '#e2e8f0';
                 exportCtx.font = `500 ${descFontSize}px Inter, sans-serif`;
-                exportCtx.fillText('Sistemas Web • PWAs • Design & MEI', leftX, centerBlockY + Math.round(titleFontSize * 0.75), innerW);
+                exportCtx.fillText(subline, leftX, centerBlockY + Math.round(titleFontSize * 0.75), innerW);
 
-                // Rodapé interno do cartão
                 const footerCardSize = Math.max(12, Math.round(cardW * 0.025));
                 exportCtx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
                 exportCtx.lineWidth = 1.5;
@@ -1244,41 +1519,15 @@
                 exportCtx.textBaseline = 'bottom';
                 exportCtx.fillStyle = '#cbd5e1';
                 exportCtx.font = `600 ${footerCardSize}px "JetBrains Mono", monospace`;
-                exportCtx.fillText('PORTFÓLIO 3D', leftX, bottomY, innerW * 0.62);
+                exportCtx.fillText(currentScene.name.toUpperCase(), leftX, bottomY, innerW * 0.68);
 
                 exportCtx.textAlign = 'right';
                 exportCtx.fillStyle = palette.secondary;
-                exportCtx.fillText('● 60 FPS', leftX + innerW, bottomY, innerW * 0.35);
+                exportCtx.fillText('● 60 FPS', leftX + innerW, bottomY, innerW * 0.28);
 
-                exportCtx.restore();
-            } else if (currentScene.id === 'tipografia-3d') {
-                exportCtx.save();
-                exportCtx.translate(w / 2, h / 2);
-                const depthOffset = wave * 18;
-                const textColor = studio.theme === 'light-minimal' ? '#09090b' : '#ffffff';
-                const maxTextW = w * 0.88;
-                const baseFontSize = Math.round(Math.min(w * 0.082, h * 0.12));
-
-                exportCtx.textBaseline = 'alphabetic';
-                for (let i = 4; i >= 1; i--) {
-                    exportCtx.fillStyle = `${palette.primary}33`;
-                    exportCtx.font = `800 ${baseFontSize}px "Space Grotesk", sans-serif`;
-                    exportCtx.textAlign = 'center';
-                    exportCtx.fillText('CARLA MITER TECH', i * 4 + depthOffset * 0.2, i * 3, maxTextW);
-                }
-
-                exportCtx.fillStyle = textColor;
-                exportCtx.font = `800 ${baseFontSize}px "Space Grotesk", sans-serif`;
-                exportCtx.textAlign = 'center';
-                exportCtx.fillText('CARLA MITER TECH', 0, 0, maxTextW);
-
-                exportCtx.fillStyle = palette.secondary;
-                exportCtx.font = `700 ${Math.max(14, Math.round(baseFontSize * 0.32))}px "JetBrains Mono", monospace`;
-                exportCtx.fillText('INOVAÇÃO DIGITAL • 3D', 0, Math.round(baseFontSize * 0.72), maxTextW);
                 exportCtx.restore();
             }
 
-            // Assinatura discreta no rodapé do vídeo
             const footerSize = Math.max(13, Math.round(Math.min(w, h) * 0.024));
             exportCtx.textBaseline = 'bottom';
             exportCtx.fillStyle = studio.theme === 'light-minimal' ? 'rgba(9,9,11,0.68)' : 'rgba(248,250,252,0.72)';
@@ -1290,11 +1539,10 @@
         }
 
         // =========================================================================
-        // 8. CONTROLES DO ESTÚDIO & INTERAÇÃO COM MOUSE / TOQUE
+        // 8. CONTROLES & INTERAÇÃO
         // =========================================================================
         function bindControls() {
-            const durSlider = document.getElementById('duration-slider');
-            durSlider.addEventListener('input', (e) => {
+            document.getElementById('duration-slider').addEventListener('input', (e) => {
                 setExactDuration(parseFloat(e.target.value));
             });
 
@@ -1339,17 +1587,11 @@
         function setExactDuration(seconds, slug = null) {
             const clamped = Math.min(12.0, Math.max(5.0, seconds));
             studio.duration = clamped;
-            if (slug) {
-                studio.exportSlug = slug;
-            } else if (clamped === 5.0) {
-                studio.exportSlug = 'stories';
-            } else if (clamped === 8.0) {
-                studio.exportSlug = 'vinheta';
-            } else if (clamped === 12.0) {
-                studio.exportSlug = 'show';
-            } else {
-                studio.exportSlug = 'animacao';
-            }
+            if (slug) studio.exportSlug = slug;
+            else if (clamped === 5.0) studio.exportSlug = 'stories';
+            else if (clamped === 8.0) studio.exportSlug = 'vinheta';
+            else if (clamped === 12.0) studio.exportSlug = 'show';
+            else studio.exportSlug = 'animacao';
 
             if (studio.elapsed > clamped) studio.elapsed = 0;
 
@@ -1468,15 +1710,8 @@
         // 9. GRAVAÇÃO E CONVERSÃO MP4 / WEBM NO CELULAR (5s – 12s)
         // =========================================================================
         function getSupportedMimeType(preferMp4) {
-            const mp4Candidates = [
-                'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
-                'video/mp4'
-            ];
-            const webmCandidates = [
-                'video/webm;codecs=vp9',
-                'video/webm;codecs=vp8',
-                'video/webm'
-            ];
+            const mp4Candidates = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4'];
+            const webmCandidates = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
             if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
             const order = preferMp4 ? [...mp4Candidates, ...webmCandidates] : [...webmCandidates, ...mp4Candidates];
             return order.find(type => MediaRecorder.isTypeSupported(type)) || '';
@@ -1506,12 +1741,8 @@
 
         async function convertWebMBlobToMP4(webmBlob) {
             const FFmpegLib = await loadFFmpegScript();
-            if (!ffmpegInstance) {
-                ffmpegInstance = FFmpegLib.createFFmpeg({ log: false });
-            }
-            if (!ffmpegInstance.isLoaded()) {
-                await ffmpegInstance.load();
-            }
+            if (!ffmpegInstance) ffmpegInstance = FFmpegLib.createFFmpeg({ log: false });
+            if (!ffmpegInstance.isLoaded()) await ffmpegInstance.load();
 
             const inputName = 'input_3d.webm';
             const outputName = 'output_3d.mp4';
@@ -1567,7 +1798,7 @@
             if (typeof exportCanvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
                 exportCanvas = null;
                 exportCtx = null;
-                showToast('Este navegador de celular não suporta gravação de vídeo direto na tela. Use Chrome/Android ou abra o link no computador.', 'info');
+                showToast('Este navegador de celular não suporta gravação de vídeo direto na tela.', 'info');
                 return;
             }
 
@@ -1692,12 +1923,7 @@
             const dur = studio.duration.toFixed(1);
 
             if (tab === 'iframe') {
-                return `<!-- =================================================================
-     OPÇÃO 1: Incorporar o Estúdio 3D no site Carla Miter Tech
-     Salve este arquivo como "studio-3d.html" no seu repositório GitHub
-     e cole o bloco abaixo na seção de Projetos do seu index.html:
-     ================================================================= -->
-<section id="animacoes-3d" style="max-width: 1200px; margin: 3rem auto; padding: 0 1rem;">
+                return `<section id="animacoes-3d" style="max-width: 1200px; margin: 3rem auto; padding: 0 1rem;">
   <div style="border-radius: 1.5rem; overflow: hidden; border: 1px solid rgba(168,85,247,0.35); box-shadow: 0 20px 45px rgba(0,0,0,0.35);">
     <iframe
       src="./studio-3d.html"
@@ -1712,11 +1938,7 @@
             }
 
             if (tab === 'html') {
-                return `<!-- =================================================================
-     OPÇÃO 2: Componente Standalone HTML5 + CSS3 3D (@carlamitertech)
-     Cena: ${sc.name} | Duração Exata: ${dur}s
-     ================================================================= -->
-<div class="cmt-card-3d-wrapper">
+                return `<div class="cmt-card-3d-wrapper">
   <div class="cmt-card-3d">
     <span class="cmt-badge">@carlamitertech • ${dur}s</span>
     <h3>Carla Miter Tech</h3>
@@ -1725,12 +1947,7 @@
 </div>
 
 <style>
-  .cmt-card-3d-wrapper {
-    perspective: 1100px;
-    display: grid;
-    place-items: center;
-    padding: 3rem 1rem;
-  }
+  .cmt-card-3d-wrapper { perspective: 1100px; display: grid; place-items: center; padding: 3rem 1rem; }
   .cmt-card-3d {
     transform-style: preserve-3d;
     background: linear-gradient(135deg, #0f172a, #2e1065);
@@ -1742,11 +1959,7 @@
     max-width: 380px;
     animation: cmtFloat3D ${dur}s ease-in-out infinite;
   }
-  .cmt-badge {
-    font-family: monospace;
-    font-size: 0.75rem;
-    color: ${pal.primary};
-  }
+  .cmt-badge { font-family: monospace; font-size: 0.75rem; color: ${pal.primary}; }
   @keyframes cmtFloat3D {
     0%   { transform: rotateX(0deg) rotateY(0deg); }
     50%  { transform: rotateX(12deg) rotateY(18deg) translateZ(24px); }
@@ -1756,10 +1969,7 @@
             }
 
             if (tab === 'js') {
-                return `// =================================================================
-// Controlador Interativo 3D - Carla Miter Tech (5.0s a 12.0s)
-// =================================================================
-document.querySelectorAll('.cmt-card-3d').forEach((card) => {
+                return `document.querySelectorAll('.cmt-card-3d').forEach((card) => {
   const duracaoSegundos = Math.min(12, Math.max(5, ${dur}));
   card.style.animationDuration = duracaoSegundos + 's';
 
@@ -1777,17 +1987,12 @@ document.querySelectorAll('.cmt-card-3d').forEach((card) => {
             }
 
             return `<?php
-/**
- * Carla Miter Tech (@carlamitertech)
- * API PHP para salvar e validar configurações de animação 3D (5s a 12s)
- */
 header('Content-Type: application/json; charset=utf-8');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $dados = json_decode(file_get_contents('php://input'), true);
     $duracao = (float) ($dados['duration'] ?? 8.0);
 
-    // Validação obrigatória: ciclo entre 5 e 12 segundos
     if ($duracao < 5.0 || $duracao > 12.0) {
         http_response_code(422);
         echo json_encode(['erro' => 'A duração deve estar entre 5.0 e 12.0 segundos.']);

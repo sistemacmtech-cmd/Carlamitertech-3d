@@ -1,0 +1,1406 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Carla Miter Tech | Estúdio Interativo de Animações 3D (5s – 12s)</title>
+    <meta name="description" content="Estúdio e vitrine interativa de animações 3D e motion graphics (5 a 12 segundos) por Carla Miter Tech (@carlamitertech). Sistemas Web, PWAs, Design & Motion Design.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Three.js r128 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Google Fonts: Space Grotesk, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+           SISTEMA DE TEMAS CARLA MITER TECH (CSS VARIABLES)
+           1. Dark Tech (Padrão)
+           2. Light Minimalist P&B
+           3. Roxo-Rosa Moderno
+           ========================================================= */
+        :root,
+        [data-theme="dark-tech"] {
+            --bg-app: #07090f;
+            --bg-surface: #0f1320;
+            --bg-surface-alt: #161c2e;
+            --border-color: rgba(148, 163, 184, 0.16);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-primary: #a855f7;
+            --accent-secondary: #ec4899;
+            --accent-contrast: #ffffff;
+            --stage-grid-line: rgba(255, 255, 255, 0.04);
+            --stage-glow: rgba(168, 85, 247, 0.14);
+        }
+
+        [data-theme="light-minimal"] {
+            --bg-app: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-surface-alt: #f1f5f9;
+            --border-color: rgba(15, 23, 42, 0.12);
+            --text-primary: #09090b;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent-primary: #18181b;
+            --accent-secondary: #52525b;
+            --accent-contrast: #ffffff;
+            --stage-grid-line: rgba(9, 9, 11, 0.05);
+            --stage-glow: rgba(9, 9, 11, 0.06);
+        }
+
+        [data-theme="purple-pink"] {
+            --bg-app: #12071c;
+            --bg-surface: #1c0c2b;
+            --bg-surface-alt: #28123d;
+            --border-color: rgba(236, 72, 153, 0.25);
+            --text-primary: #fdf4ff;
+            --text-secondary: #e879f9;
+            --text-muted: #c084fc;
+            --accent-primary: #ec4899;
+            --accent-secondary: #8b5cf6;
+            --accent-contrast: #ffffff;
+            --stage-grid-line: rgba(236, 72, 153, 0.07);
+            --stage-glow: rgba(236, 72, 153, 0.22);
+        }
+
+        body {
+            background-color: var(--bg-app);
+            color: var(--text-primary);
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .cmt-surface {
+            background-color: var(--bg-surface);
+            border-color: var(--border-color);
+        }
+
+        .cmt-surface-alt {
+            background-color: var(--bg-surface-alt);
+            border-color: var(--border-color);
+        }
+
+        .cmt-text-secondary { color: var(--text-secondary); }
+        .cmt-text-muted { color: var(--text-muted); }
+        .cmt-border { border-color: var(--border-color); }
+
+        .cmt-accent-bg {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: var(--accent-contrast);
+        }
+
+        .cmt-accent-text {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Palco 3D Grid */
+        .stage-grid {
+            background-image:
+                radial-gradient(circle at 50% 50%, var(--stage-glow) 0%, transparent 72%),
+                linear-gradient(to right, var(--stage-grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--stage-grid-line) 1px, transparent 1px);
+            background-size: 100% 100%, 34px 34px, 34px 34px;
+        }
+
+        /* Range Sliders Customizados */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 999px;
+            background: var(--bg-surface-alt);
+            border: 1px solid var(--border-color);
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            margin-top: -7px;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* CSS3 3D Transforms */
+        .css3d-viewport {
+            perspective: 1100px;
+            transform-style: preserve-3d;
+        }
+        .css3d-world {
+            transform-style: preserve-3d;
+            transition: transform 0.06s linear;
+        }
+
+        /* Reflexo Holográfico do Cartão Digital */
+        .holo-sheen {
+            background: linear-gradient(
+                115deg,
+                transparent 20%,
+                rgba(255, 255, 255, 0.16) 45%,
+                rgba(236, 72, 153, 0.32) 50%,
+                rgba(168, 85, 247, 0.28) 55%,
+                transparent 80%
+            );
+            mix-blend-mode: screen;
+        }
+
+        @keyframes pulseRec {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+        .rec-dot { animation: pulseRec 1s infinite; }
+
+        /* Scrollbar discreta */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
+    </style>
+</head>
+<body data-theme="dark-tech" class="font-sans antialiased min-h-screen flex flex-col pb-20 lg:pb-6 overflow-x-hidden">
+
+    <!-- ==================== CABEÇALHO PRINCIPAL CARLA MITER TECH ==================== -->
+    <header class="sticky top-0 z-40 cmt-surface/90 backdrop-blur-md border-b cmt-border">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            
+            <!-- Identidade da Marca -->
+            <a href="https://carlamiter038-source.github.io/carlamitertech/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl cmt-accent-bg flex items-center justify-center font-display font-extrabold text-base shadow-lg transition-transform group-hover:scale-105">
+                    CM
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-display font-extrabold text-base sm:text-lg tracking-tight">Carla Miter <span class="cmt-accent-text">Tech</span></span>
+                        <span class="hidden sm:inline-block px-2 py-0.5 rounded-md cmt-surface-alt border cmt-border font-mono text-[10px] font-bold">
+                            STUDIO 3D • 5–12s
+                        </span>
+                    </div>
+                    <p class="text-[11px] cmt-text-secondary hidden md:block">Soluções Digitais, Sistemas Web, PWAs & Motion Design 3D</p>
+                </div>
+            </a>
+
+            <!-- Seletor de Tema Visual (3 Modos) -->
+            <div class="flex items-center gap-1.5 cmt-surface-alt p-1 rounded-xl border cmt-border" title="Alternar Tema Visual">
+                <button onclick="setAppTheme('dark-tech')" data-theme-btn="dark-tech" class="theme-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 cmt-accent-bg shadow-sm" title="Modo Escuro Tech">
+                    <i class="fa-solid fa-moon"></i>
+                    <span class="hidden xl:inline">Escuro Tech</span>
+                </button>
+                <button onclick="setAppTheme('light-minimal')" data-theme-btn="light-minimal" class="theme-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold cmt-text-secondary hover:opacity-80 transition flex items-center gap-1.5" title="Modo Claro Minimalista P&B">
+                    <i class="fa-solid fa-sun"></i>
+                    <span class="hidden xl:inline">Claro P&B</span>
+                </button>
+                <button onclick="setAppTheme('purple-pink')" data-theme-btn="purple-pink" class="theme-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold cmt-text-secondary hover:opacity-80 transition flex items-center gap-1.5" title="Modo Roxo-Rosa Moderno">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span class="hidden xl:inline">Roxo-Rosa</span>
+                </button>
+            </div>
+
+            <!-- Ações Rápidas (Integrar no Site + WhatsApp) -->
+            <div class="flex items-center gap-2">
+                <button onclick="openIntegrateModal()" class="px-3 py-2 rounded-xl cmt-surface-alt hover:opacity-90 border cmt-border text-xs font-bold transition flex items-center gap-2">
+                    <i class="fa-solid fa-code"></i>
+                    <span class="hidden sm:inline">Integrar no Meu Site</span>
+                </button>
+
+                <button onclick="openWhatsAppQuote()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-md flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span class="hidden md:inline">Solicitar Orçamento</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO BANNER COMPACTO DO PORTFÓLIO ==================== -->
+    <section class="border-b cmt-border cmt-surface/50">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <div class="flex flex-wrap items-center gap-2 text-xs font-mono cmt-text-secondary mb-1">
+                    <span class="font-bold cmt-accent-text">@carlamitertech</span>
+                    <span>•</span>
+                    <span>Portfólio Interativo & Motion Lab</span>
+                </div>
+                <h1 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight">
+                    Animações 3D & Motion Graphics de 5 a 12 Segundos
+                </h1>
+                <p class="text-xs sm:text-sm cmt-text-secondary mt-0.5 max-w-3xl">
+                    Explore, personalize a duração exata (5.0s a 12.0s), grave vídeos WebM para redes sociais ou copie o código pronto para incorporar diretamente no portfólio <strong class="font-semibold">Carla Miter Tech</strong>.
+                </p>
+            </div>
+
+            <!-- Links Rápidos do Ecossistema Carla Miter Tech -->
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <a href="https://carlamiter038-source.github.io/carlamitertech/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl cmt-surface border cmt-border text-xs font-semibold hover:opacity-85 transition flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                    <span>Voltar ao Site Principal</span>
+                </a>
+                <button onclick="openWhatsAppQuote()" class="px-3.5 py-2 rounded-xl cmt-accent-bg text-xs font-bold shadow-md hover:opacity-95 transition flex items-center gap-2">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span>Encomendar Animação 3D</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WORKSPACE DO ESTÚDIO 3D ==================== -->
+    <main id="studio-workspace" class="flex-grow max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- COLUNA ESQUERDA: CATÁLOGO DE CENAS CARLA MITER TECH (3 Colunas) -->
+        <aside id="section-cenas" class="lg:col-span-3 flex flex-col gap-4 order-2 lg:order-1">
+            <div class="cmt-surface border cmt-border rounded-2xl p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="font-display font-bold text-xs uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-cubes cmt-accent-text"></i> Cenas 3D (5s – 12s)
+                    </h2>
+                    <span class="text-[11px] font-mono cmt-text-muted">5 Presets</span>
+                </div>
+
+                <div id="scenes-list" class="space-y-2.5">
+                    <!-- Renderizado dinamicamente via JS -->
+                </div>
+            </div>
+
+            <!-- Card de Serviços & CTA WhatsApp -->
+            <div class="cmt-surface border cmt-border rounded-2xl p-4 space-y-3 shadow-sm">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg cmt-accent-bg flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-xs">Soluções Carla Miter Tech</h3>
+                        <p class="text-[11px] cmt-text-secondary">@carlamitertech</p>
+                    </div>
+                </div>
+                <ul class="text-xs cmt-text-secondary space-y-1.5">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-[10px]"></i> Sites, Landing Pages & PWAs</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-[10px]"></i> Sistemas Web sob medida</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-[10px]"></i> Vinhetas 3D & Motion (5–12s)</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-[10px]"></i> Design & Contabilidade MEI</li>
+                </ul>
+                <button onclick="openWhatsAppQuote()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> Falar com Carla no WhatsApp
+                </button>
+            </div>
+        </aside>
+
+        <!-- COLUNA CENTRAL: PALCO 3D INTERATIVO & LINHA DO TEMPO (6 Colunas) -->
+        <section id="section-palco" class="lg:col-span-6 flex flex-col gap-4 order-1 lg:order-2">
+
+            <!-- Palco / Viewport 3D -->
+            <div id="viewport-wrapper" class="relative w-full h-[350px] sm:h-[440px] lg:h-[490px] rounded-3xl cmt-surface border cmt-border overflow-hidden shadow-xl stage-grid select-none cursor-grab active:cursor-grabbing">
+
+                <!-- Canvas WebGL / Three.js -->
+                <canvas id="three-canvas" class="w-full h-full block"></canvas>
+
+                <!-- Palco Híbrido CSS3 3D -->
+                <div id="css3d-stage" class="hidden absolute inset-0 flex items-center justify-center css3d-viewport pointer-events-none p-4">
+                    <!-- Injetado dinamicamente nas cenas CSS 3D -->
+                </div>
+
+                <!-- HUD Superior Esquerdo -->
+                <div class="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-2 pointer-events-none">
+                    <span id="hud-tech-badge" class="px-2.5 py-1 rounded-lg cmt-surface/90 backdrop-blur-md border cmt-border text-[11px] font-mono font-bold">
+                        WebGL • Three.js 3D
+                    </span>
+                    <span id="hud-duration-badge" class="px-2.5 py-1 rounded-lg cmt-surface/90 backdrop-blur-md border cmt-border text-[11px] font-mono font-semibold">
+                        Ciclo: 8.0s
+                    </span>
+                </div>
+
+                <!-- HUD Superior Direito (Gravar WebM + Recentrar Câmara) -->
+                <div class="absolute top-3.5 right-3.5 flex items-center gap-2 z-10">
+                    <button id="btn-record-webm" onclick="toggleWebMRecording()" class="px-3 py-1.5 rounded-xl cmt-surface/95 hover:border-rose-500/60 backdrop-blur-md border cmt-border text-xs font-bold transition flex items-center gap-2 shadow-md" title="Gravar e baixar loop em vídeo WebM para Instagram/Reels">
+                        <span id="rec-indicator" class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                        <span id="rec-btn-label">Gravar WebM</span>
+                    </button>
+
+                    <button onclick="resetCameraAngle()" class="p-2 rounded-xl cmt-surface/95 hover:opacity-85 backdrop-blur-md border cmt-border transition shadow-md" title="Recentrar Câmara 3D">
+                        <i class="fa-solid fa-compass"></i>
+                    </button>
+                </div>
+
+                <!-- HUD Inferior (Coordenadas + Marca d'água discreta) -->
+                <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] font-mono cmt-text-secondary pointer-events-none">
+                    <span id="hud-camera-coords">Arraste para girar 3D • X 14° Y 26°</span>
+                    <span class="font-bold opacity-80">@carlamitertech</span>
+                </div>
+            </div>
+
+            <!-- Barra de Linha do Tempo & Transporte -->
+            <div class="cmt-surface border cmt-border rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+
+                <!-- Scrubber da Linha do Tempo (0.00s até 5.0s–12.0s) -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs font-mono">
+                        <span class="font-bold cmt-accent-text" id="time-current">0.00s</span>
+                        <span class="cmt-text-muted text-[11px]" id="time-percentage">0% do ciclo</span>
+                        <span class="font-bold" id="time-total">8.00s</span>
+                    </div>
+                    <input type="range" id="timeline-scrubber" min="0" max="1000" value="0" class="w-full">
+                </div>
+
+                <!-- Controles de Reprodução e Velocidade -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <div class="flex items-center gap-2">
+                        <button id="btn-play-pause" onclick="togglePlayPause()" class="px-4 py-2.5 rounded-xl cmt-accent-bg font-bold text-xs transition flex items-center gap-2 shadow-md">
+                            <i id="icon-play-pause" class="fa-solid fa-pause"></i>
+                            <span id="label-play-pause">Pausar</span>
+                        </button>
+
+                        <button onclick="restartAnimation()" class="p-2.5 rounded-xl cmt-surface-alt hover:opacity-85 border cmt-border transition" title="Reiniciar (0.0s)">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+
+                        <button id="btn-loop-toggle" onclick="toggleLoopMode()" class="px-3 py-2.5 rounded-xl cmt-surface-alt border cmt-border text-xs font-bold transition flex items-center gap-1.5" title="Alternar Loop Contínuo">
+                            <i class="fa-solid fa-repeat text-emerald-500"></i>
+                            <span class="hidden sm:inline">Loop</span>
+                        </button>
+                    </div>
+
+                    <!-- Seletor de Velocidade (0.5x, 1.0x, 1.5x) -->
+                    <div class="flex items-center gap-1 cmt-surface-alt p-1 rounded-xl border cmt-border">
+                        <span class="text-[11px] font-mono cmt-text-muted px-2">Vel:</span>
+                        <button onclick="setPlaybackSpeed(0.5)" data-speed="0.5" class="speed-btn px-2.5 py-1 rounded-lg text-xs font-mono font-semibold cmt-text-secondary transition">0.5x</button>
+                        <button onclick="setPlaybackSpeed(1)" data-speed="1" class="speed-btn px-2.5 py-1 rounded-lg text-xs font-mono font-bold cmt-accent-bg transition">1.0x</button>
+                        <button onclick="setPlaybackSpeed(1.5)" data-speed="1.5" class="speed-btn px-2.5 py-1 rounded-lg text-xs font-mono font-semibold cmt-text-secondary transition">1.5x</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLUNA DIREITA: AJUSTES DE DURAÇÃO (5s–12s), PALETA & EXPORTAÇÃO (3 Colunas) -->
+        <aside id="section-controles" class="lg:col-span-3 flex flex-col gap-4 order-3">
+            <div class="cmt-surface border cmt-border rounded-2xl p-4 sm:p-5 space-y-5 shadow-sm">
+
+                <div class="border-b cmt-border pb-3">
+                    <h2 class="font-display font-bold text-xs uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-sliders cmt-accent-text"></i> Ajustes da Animação
+                    </h2>
+                    <p class="text-[11px] cmt-text-secondary mt-0.5">Configure o tempo exato entre 5.0s e 12.0s</p>
+                </div>
+
+                <!-- CONTROLE DE DURAÇÃO (5.0s a 12.0s) + BOTÕES RÁPIDOS -->
+                <div class="cmt-surface-alt border cmt-border rounded-xl p-3.5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label for="duration-slider" class="text-xs font-bold flex items-center gap-1.5">
+                            <i class="fa-regular fa-clock cmt-accent-text"></i> Duração Exata
+                        </label>
+                        <span id="duration-value-badge" class="px-2.5 py-0.5 rounded-md cmt-accent-bg font-mono text-xs font-bold">
+                            8.0 seg
+                        </span>
+                    </div>
+
+                    <input type="range" id="duration-slider" min="5" max="12" step="0.5" value="8" class="w-full">
+
+                    <!-- Atalhos Rápidos de Formato -->
+                    <div class="grid grid-cols-3 gap-1.5 pt-1">
+                        <button onclick="setExactDuration(5.0)" class="dur-preset-btn py-1.5 px-2 rounded-lg cmt-surface border cmt-border text-[11px] font-mono font-bold hover:opacity-80 transition text-center">
+                            5s Stories
+                        </button>
+                        <button onclick="setExactDuration(8.0)" class="dur-preset-btn py-1.5 px-2 rounded-lg cmt-accent-bg text-[11px] font-mono font-bold transition text-center">
+                            8s Vinheta
+                        </button>
+                        <button onclick="setExactDuration(12.0)" class="dur-preset-btn py-1.5 px-2 rounded-lg cmt-surface border cmt-border text-[11px] font-mono font-bold hover:opacity-80 transition text-center">
+                            12s Show
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Intensidade / Amplitude 3D -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                        <label for="intensity-slider" class="font-semibold">Profundidade & Movimento 3D</label>
+                        <span id="intensity-label" class="font-mono cmt-text-secondary">75%</span>
+                    </div>
+                    <input type="range" id="intensity-slider" min="20" max="100" value="75" class="w-full">
+                </div>
+
+                <!-- Paletas Cromáticas da Marca -->
+                <div class="space-y-2.5">
+                    <label class="block text-xs font-semibold">Paleta Cromática da Cena</label>
+                    <div id="palette-grid" class="grid grid-cols-2 gap-2">
+                        <!-- Renderizado via JS -->
+                    </div>
+                </div>
+
+                <!-- Botões de Integração & Exportação -->
+                <div class="pt-3 border-t cmt-border space-y-2.5">
+                    <button onclick="openIntegrateModal()" class="w-full py-2.5 px-4 rounded-xl cmt-accent-bg text-xs font-bold transition shadow-md flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-code"></i> Incorporar no Site Carla Miter Tech
+                    </button>
+
+                    <button onclick="toggleWebMRecording()" class="w-full py-2.5 px-4 rounded-xl cmt-surface-alt hover:opacity-85 border cmt-border text-xs font-bold transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-video text-rose-500"></i> Baixar Vídeo (WebM)
+                    </button>
+                </div>
+
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- ==================== BARRA DE NAVEGAÇÃO INFERIOR FIXA (MOBILE APP / PWA) ==================== -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 cmt-surface/95 backdrop-blur-md border-t cmt-border px-2 py-1.5 flex items-center justify-around shadow-2xl">
+        <button onclick="scrollToSection('section-palco')" class="flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-semibold">
+            <i class="fa-solid fa-cube text-sm cmt-accent-text"></i>
+            <span>Palco 3D</span>
+        </button>
+        <button onclick="scrollToSection('section-cenas')" class="flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-semibold cmt-text-secondary">
+            <i class="fa-solid fa-layer-group text-sm"></i>
+            <span>Cenas</span>
+        </button>
+        <button onclick="scrollToSection('section-controles')" class="flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-semibold cmt-text-secondary">
+            <i class="fa-solid fa-sliders text-sm"></i>
+            <span>5s–12s</span>
+        </button>
+        <button onclick="openIntegrateModal()" class="flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-semibold cmt-text-secondary">
+            <i class="fa-solid fa-code text-sm"></i>
+            <span>Integrar</span>
+        </button>
+        <button onclick="openWhatsAppQuote()" class="flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold text-emerald-500">
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+            <span>Contato</span>
+        </button>
+    </nav>
+
+    <!-- ==================== MODAL: INTEGRAR NO MEU SITE (GITHUB PAGES / HTML / PHP) ==================== -->
+    <div id="integrate-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+        <div class="cmt-surface border cmt-border rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+
+            <!-- Cabeçalho Modal -->
+            <div class="px-6 py-4 border-b cmt-border flex items-center justify-between">
+                <div>
+                    <h3 class="font-display font-bold text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-code cmt-accent-text"></i> Integrar no Site Carla Miter Tech
+                    </h3>
+                    <p class="text-xs cmt-text-secondary" id="code-modal-subtitle">
+                        Código pronto para GitHub Pages (carlamiter038-source.github.io/carlamitertech)
+                    </p>
+                </div>
+                <button onclick="closeIntegrateModal()" class="p-2 rounded-xl cmt-surface-alt hover:opacity-80 border cmt-border">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Abas de Integração -->
+            <div class="px-6 pt-3 cmt-surface-alt border-b cmt-border flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1.5">
+                    <button onclick="switchCodeTab('iframe')" id="code-tab-iframe" class="code-tab px-3.5 py-2 rounded-t-xl text-xs font-mono font-bold cmt-surface border-t border-x cmt-border">
+                        1. Iframe / GitHub Pages
+                    </button>
+                    <button onclick="switchCodeTab('html')" id="code-tab-html" class="code-tab px-3.5 py-2 rounded-t-xl text-xs font-mono font-semibold cmt-text-secondary">
+                        2. HTML5 + CSS 3D
+                    </button>
+                    <button onclick="switchCodeTab('js')" id="code-tab-js" class="code-tab px-3.5 py-2 rounded-t-xl text-xs font-mono font-semibold cmt-text-secondary">
+                        3. Script JS (5–12s)
+                    </button>
+                    <button onclick="switchCodeTab('php')" id="code-tab-php" class="code-tab px-3.5 py-2 rounded-t-xl text-xs font-mono font-semibold cmt-text-secondary">
+                        4. Endpoint PHP
+                    </button>
+                </div>
+
+                <button onclick="copyExportedCode()" class="mb-2 px-4 py-1.5 rounded-lg cmt-accent-bg text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-regular fa-copy"></i> Copiar Código
+                </button>
+            </div>
+
+            <!-- Área do Código -->
+            <div class="p-4 sm:p-6 overflow-y-auto flex-grow bg-slate-950 text-slate-100">
+                <pre class="font-mono text-xs sm:text-[13px] leading-relaxed whitespace-pre-wrap"><code id="exported-code-block"></code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NOTIFICAÇÕES TOAST ==================== -->
+    <div id="toast-box" class="fixed bottom-20 lg:bottom-5 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== LÓGICA JAVASCRIPT DO ESTÚDIO ==================== -->
+    <script>
+        // =========================================================================
+        // 1. CENAS & PALETAS PERSONALIZADAS PARA CARLA MITER TECH
+        // =========================================================================
+        const SCENES = [
+            {
+                id: 'nucleo-cmt',
+                code: '01',
+                name: 'Núcleo Tech Carla Miter 3D',
+                tech: 'WebGL • Three.js 3D',
+                engine: 'three',
+                defaultDuration: 8.0,
+                desc: 'Poliedro quântico com anéis orbitais giroscópicos e partículas luminosas interativas.'
+            },
+            {
+                id: 'cartao-digital',
+                code: '02',
+                name: 'Cartão Digital Interativo 3D',
+                tech: 'CSS3 3D • Reflexo Holográfico',
+                engine: 'css3d',
+                defaultDuration: 6.0,
+                desc: 'Cartão flutuante @carlamitertech com Sistemas Web, PWAs, Design & Contabilidade MEI.'
+            },
+            {
+                id: 'malha-dados',
+                code: '03',
+                name: 'Malha de Dados & Sistemas 3D',
+                tech: 'WebGL • Arquitetura Paramétrica',
+                engine: 'three',
+                defaultDuration: 10.0,
+                desc: 'Ondas cinéticas em matriz 3D representando fluxo de dados, APIs e automação.'
+            },
+            {
+                id: 'tipografia-3d',
+                code: '04',
+                name: 'Tipografia Cinética 3D',
+                tech: 'CSS3 3D • Camadas em Profundidade',
+                engine: 'css3d',
+                defaultDuration: 7.5,
+                desc: 'Extrusão tipográfica em camadas Z destacando CARLA MITER TECH e INOVAÇÃO DIGITAL.'
+            },
+            {
+                id: 'tunel-vinheta',
+                code: '05',
+                name: 'Túnel Geométrico & Vinheta',
+                tech: 'WebGL • Intro Reels & Stories',
+                engine: 'three',
+                defaultDuration: 5.0,
+                desc: 'Vinheta dinâmica de abertura pronta para vídeos curtos, Stories e apresentações.'
+            }
+        ];
+
+        const PALETTES = [
+            { id: 'cmt-purple', name: 'Roxo & Rosa CMT', primary: '#a855f7', secondary: '#ec4899', hex1: 0xa855f7, hex2: 0xec4899 },
+            { id: 'cmt-cyber', name: 'Ciano & Índigo', primary: '#38bdf8', secondary: '#818cf8', hex1: 0x38bdf8, hex2: 0x818cf8 },
+            { id: 'cmt-mono', name: 'Monocromático P&B', primary: '#e2e8f0', secondary: '#64748b', hex1: 0xe2e8f0, hex2: 0x64748b },
+            { id: 'cmt-emerald', name: 'Esmeralda Tech', primary: '#10b981', secondary: '#06b6d4', hex1: 0x10b981, hex2: 0x06b6d4 }
+        ];
+
+        // =========================================================================
+        // 2. ESTADO GLOBAL DO ESTÚDIO
+        // =========================================================================
+        let studio = {
+            theme: 'dark-tech',
+            activeSceneId: 'nucleo-cmt',
+            activePaletteId: 'cmt-purple',
+            duration: 8.0,          // Rigorosamente entre 5.0 e 12.0 segundos
+            elapsed: 0.0,
+            isPlaying: true,
+            isLooping: true,
+            speed: 1.0,
+            intensity: 0.75,
+            cameraRotX: 0.24,
+            cameraRotY: 0.45,
+            isDragging: false,
+            lastPointerX: 0,
+            lastPointerY: 0,
+            lastFrameTime: performance.now(),
+            activeCodeTab: 'iframe'
+        };
+
+        let renderer, scene, camera, sceneGroup;
+        let sceneObjects = {};
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let isRecording = false;
+
+        // =========================================================================
+        // 3. INICIALIZAÇÃO
+        // =========================================================================
+        function initStudio() {
+            renderSceneSelector();
+            renderPaletteSelector();
+            initThreeEngine();
+            buildActiveScene();
+            bindControls();
+            bindPointerOrbit();
+            requestAnimationFrame(animateLoop);
+        }
+
+        function showToast(msg, type = 'info') {
+            const box = document.getElementById('toast-box');
+            const el = document.createElement('div');
+            const accent = type === 'success' ? 'border-emerald-500' : (type === 'rec' ? 'border-rose-500' : 'border-purple-500');
+            el.className = `cmt-surface border cmt-border border-l-4 ${accent} px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2.5 transition-all duration-300`;
+            el.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500"></i><span>${msg}</span>`;
+            box.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 300);
+            }, 3200);
+        }
+
+        // =========================================================================
+        // 4. TEMAS VISUAIS & NAVEGAÇÃO MOBILE
+        // =========================================================================
+        function setAppTheme(themeName) {
+            studio.theme = themeName;
+            document.body.setAttribute('data-theme', themeName);
+            document.documentElement.classList.toggle('dark', themeName !== 'light-minimal');
+
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                const isSelected = btn.dataset.themeBtn === themeName;
+                btn.className = isSelected
+                    ? 'theme-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 cmt-accent-bg shadow-sm'
+                    : 'theme-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold cmt-text-secondary hover:opacity-80 transition flex items-center gap-1.5';
+            });
+
+            // Atualiza automaticamente a paleta monocromática se o usuário escolher Claro P&B
+            if (themeName === 'light-minimal' && studio.activePaletteId === 'cmt-purple') {
+                selectPalette('cmt-mono');
+            } else if (themeName !== 'light-minimal' && studio.activePaletteId === 'cmt-mono') {
+                selectPalette('cmt-purple');
+            }
+        }
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function openWhatsAppQuote() {
+            const sc = SCENES.find(s => s.id === studio.activeSceneId);
+            const msg = `Olá Carla! Vi o estúdio de animações 3D no site Carla Miter Tech (cena "${sc.name}" de ${studio.duration.toFixed(1)}s) e gostaria de solicitar um orçamento.`;
+            const url = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // =========================================================================
+        // 5. RENDERIZAÇÃO DE LISTAS (CENAS & PALETAS)
+        // =========================================================================
+        function renderSceneSelector() {
+            const container = document.getElementById('scenes-list');
+            container.innerHTML = SCENES.map(sc => {
+                const active = sc.id === studio.activeSceneId;
+                return `
+                <button onclick="selectScene('${sc.id}')"
+                        class="w-full text-left p-3 rounded-xl border transition-all ${active
+                            ? 'cmt-surface-alt border-purple-500/70 shadow-sm'
+                            : 'cmt-surface cmt-border hover:opacity-85'}">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-mono text-[11px] font-bold ${active ? 'cmt-accent-text' : 'cmt-text-muted'}">
+                            ${sc.code} • ${sc.defaultDuration.toFixed(1)}s
+                        </span>
+                        <span class="text-[10px] px-2 py-0.5 rounded cmt-surface-alt border cmt-border font-mono">
+                            ${sc.engine === 'three' ? 'WebGL 3D' : 'CSS 3D'}
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-sm">${sc.name}</h3>
+                    <p class="text-[11px] cmt-text-secondary line-clamp-2 mt-0.5 leading-relaxed">${sc.desc}</p>
+                </button>
+                `;
+            }).join('');
+        }
+
+        function renderPaletteSelector() {
+            const container = document.getElementById('palette-grid');
+            container.innerHTML = PALETTES.map(pal => {
+                const active = pal.id === studio.activePaletteId;
+                return `
+                <button onclick="selectPalette('${pal.id}')"
+                        class="flex items-center gap-2 p-2.5 rounded-xl border text-left transition ${active
+                            ? 'cmt-surface-alt border-purple-500 font-bold'
+                            : 'cmt-surface cmt-border cmt-text-secondary hover:opacity-85'}">
+                    <span class="flex -space-x-1 shrink-0">
+                        <span class="w-3.5 h-3.5 rounded-full border border-black/30" style="background:${pal.primary}"></span>
+                        <span class="w-3.5 h-3.5 rounded-full border border-black/30" style="background:${pal.secondary}"></span>
+                    </span>
+                    <span class="text-[11px] truncate">${pal.name}</span>
+                </button>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 6. MOTOR 3D (THREE.JS + CSS3 3D)
+        // =========================================================================
+        function initThreeEngine() {
+            const canvas = document.getElementById('three-canvas');
+            const wrapper = document.getElementById('viewport-wrapper');
+
+            renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
+
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(45, wrapper.clientWidth / wrapper.clientHeight, 0.1, 1000);
+            camera.position.set(0, 0, 11);
+
+            const ambient = new THREE.AmbientLight(0xffffff, 0.75);
+            scene.add(ambient);
+
+            const light1 = new THREE.PointLight(0xa855f7, 2.2, 50);
+            light1.position.set(8, 8, 8);
+            scene.add(light1);
+            sceneObjects.light1 = light1;
+
+            const light2 = new THREE.PointLight(0xec4899, 2.0, 50);
+            light2.position.set(-8, -6, 6);
+            scene.add(light2);
+            sceneObjects.light2 = light2;
+
+            sceneGroup = new THREE.Group();
+            scene.add(sceneGroup);
+
+            window.addEventListener('resize', () => {
+                if (!wrapper || !renderer || !camera) return;
+                camera.aspect = wrapper.clientWidth / wrapper.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
+            });
+        }
+
+        function clearSceneGroup() {
+            while (sceneGroup.children.length > 0) {
+                const obj = sceneGroup.children[0];
+                if (obj.geometry) obj.geometry.dispose();
+                if (obj.material) {
+                    if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+                    else obj.material.dispose();
+                }
+                sceneGroup.remove(obj);
+            }
+        }
+
+        function buildActiveScene() {
+            const currentScene = SCENES.find(s => s.id === studio.activeSceneId);
+            const palette = PALETTES.find(p => p.id === studio.activePaletteId);
+
+            document.getElementById('hud-tech-badge').textContent = currentScene.tech;
+
+            if (sceneObjects.light1) sceneObjects.light1.color.setHex(palette.hex1);
+            if (sceneObjects.light2) sceneObjects.light2.color.setHex(palette.hex2);
+
+            const threeCanvas = document.getElementById('three-canvas');
+            const cssStage = document.getElementById('css3d-stage');
+            clearSceneGroup();
+
+            if (currentScene.engine === 'three') {
+                threeCanvas.classList.remove('hidden');
+                cssStage.classList.add('hidden');
+
+                if (currentScene.id === 'nucleo-cmt') buildNucleoCMT(palette);
+                else if (currentScene.id === 'malha-dados') buildMalhaDados(palette);
+                else if (currentScene.id === 'tunel-vinheta') buildTunelVinheta(palette);
+            } else {
+                threeCanvas.classList.add('hidden');
+                cssStage.classList.remove('hidden');
+
+                if (currentScene.id === 'cartao-digital') buildCartaoDigitalCSS3D(cssStage, palette);
+                else if (currentScene.id === 'tipografia-3d') buildTipografiaCSS3D(cssStage, palette);
+            }
+        }
+
+        // CENA 1: Núcleo Tech Carla Miter 3D
+        function buildNucleoCMT(palette) {
+            const coreGeo = new THREE.IcosahedronGeometry(2.05, 1);
+            const coreMat = new THREE.MeshStandardMaterial({
+                color: palette.hex1,
+                metalness: 0.35,
+                roughness: 0.2,
+                wireframe: true
+            });
+            const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+
+            const innerGeo = new THREE.OctahedronGeometry(1.15, 0);
+            const innerMat = new THREE.MeshStandardMaterial({
+                color: palette.hex2,
+                emissive: palette.hex2,
+                emissiveIntensity: 0.45,
+                roughness: 0.15
+            });
+            const innerMesh = new THREE.Mesh(innerGeo, innerMat);
+
+            const ring1 = new THREE.Mesh(
+                new THREE.TorusGeometry(3.05, 0.045, 16, 100),
+                new THREE.MeshBasicMaterial({ color: palette.hex1 })
+            );
+
+            const ring2 = new THREE.Mesh(
+                new THREE.TorusGeometry(3.55, 0.035, 16, 100),
+                new THREE.MeshBasicMaterial({ color: palette.hex2 })
+            );
+            ring2.rotation.x = Math.PI / 3;
+
+            const partCount = 180;
+            const partGeo = new THREE.BufferGeometry();
+            const positions = new Float32Array(partCount * 3);
+            for (let i = 0; i < partCount * 3; i++) {
+                positions[i] = (Math.random() - 0.5) * 11;
+            }
+            partGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            const particles = new THREE.Points(partGeo, new THREE.PointsMaterial({ color: palette.hex1, size: 0.075 }));
+
+            sceneGroup.add(coreMesh, innerMesh, ring1, ring2, particles);
+            sceneObjects.nucleo = { coreMesh, innerMesh, ring1, ring2, particles };
+        }
+
+        // CENA 2: Cartão Digital Interativo CSS 3D (@carlamitertech)
+        function buildCartaoDigitalCSS3D(container, palette) {
+            container.innerHTML = `
+                <div id="css3d-world-card" class="css3d-world relative w-full max-w-[360px] h-52 sm:h-56 rounded-3xl p-6 flex flex-col justify-between border border-white/25 shadow-2xl overflow-hidden text-white"
+                     style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #3b0764 100%); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.65);">
+                    <div id="holo-glare" class="holo-sheen absolute inset-0 pointer-events-none"></div>
+
+                    <div class="flex items-center justify-between" style="transform: translateZ(26px);">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg flex items-center justify-center font-display font-extrabold text-xs text-white" style="background:${palette.primary}">CM</span>
+                            <span class="font-mono text-xs font-bold tracking-wider" style="color:${palette.primary}">@carlamitertech</span>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full bg-white/10 font-mono text-[10px]" id="css-card-timer">0.0s</span>
+                    </div>
+
+                    <div style="transform: translateZ(42px);">
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white">CARLA MITER TECH</h3>
+                        <p class="text-[11px] text-slate-200 mt-1 leading-snug">
+                            Sistemas Web • PWAs • Design & Contabilidade MEI
+                        </p>
+                    </div>
+
+                    <div class="flex items-center justify-between text-[10px] font-mono text-slate-300 border-t border-white/15 pt-2.5" style="transform: translateZ(20px);">
+                        <span>PORTFÓLIO INTERATIVO 3D</span>
+                        <span style="color:${palette.secondary}">● 60 FPS</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // CENA 3: Malha de Dados & Sistemas 3D
+        function buildMalhaDados(palette) {
+            const nodes = [];
+            const gridSize = 12;
+            const spacing = 0.65;
+            const geo = new THREE.SphereGeometry(0.13, 16, 16);
+
+            for (let x = 0; x < gridSize; x++) {
+                for (let z = 0; z < gridSize; z++) {
+                    const ratio = (x + z) / (gridSize * 2);
+                    const mat = new THREE.MeshStandardMaterial({
+                        color: ratio > 0.5 ? palette.hex1 : palette.hex2,
+                        emissive: ratio > 0.5 ? palette.hex1 : palette.hex2,
+                        emissiveIntensity: 0.4
+                    });
+                    const mesh = new THREE.Mesh(geo, mat);
+                    mesh.position.set((x - gridSize / 2 + 0.5) * spacing, 0, (z - gridSize / 2 + 0.5) * spacing);
+                    sceneGroup.add(mesh);
+                    nodes.push({ mesh, gx: x, gz: z });
+                }
+            }
+            sceneObjects.waveNodes = nodes;
+        }
+
+        // CENA 4: Tipografia Cinética 3D
+        function buildTipografiaCSS3D(container, palette) {
+            const layers = [0, 8, 16, 24, 32];
+            const layerHtml = layers.map((z, i) => {
+                const isFront = i === layers.length - 1;
+                return `
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center select-none px-2"
+                         style="transform: translateZ(${z}px); opacity: ${isFront ? 1 : 0.22 + i * 0.11};">
+                        <span class="font-display font-extrabold text-3xl sm:text-5xl tracking-tighter uppercase leading-none"
+                              style="color: ${isFront ? 'var(--text-primary)' : palette.primary}; text-shadow: ${isFront ? `0 0 28px ${palette.primary}` : 'none'};">
+                            CARLA MITER<br>TECH
+                        </span>
+                        ${isFront ? `<span class="mt-3 px-3.5 py-1 rounded-full text-[11px] font-mono font-bold text-white shadow-lg" style="background:linear-gradient(135deg, ${palette.primary}, ${palette.secondary})">INOVAÇÃO DIGITAL • 3D</span>` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <div id="css3d-world-typo" class="css3d-world relative w-full max-w-[400px] h-52 flex items-center justify-center">
+                    ${layerHtml}
+                </div>
+            `;
+        }
+
+        // CENA 5: Túnel Geométrico & Vinheta Intro (5–12s)
+        function buildTunelVinheta(palette) {
+            const rings = [];
+            const count = 18;
+            for (let i = 0; i < count; i++) {
+                const geo = new THREE.TorusGeometry(2.6, 0.055, 6, 6);
+                const mat = new THREE.MeshBasicMaterial({
+                    color: i % 2 === 0 ? palette.hex1 : palette.hex2,
+                    transparent: true,
+                    opacity: 0.9
+                });
+                const mesh = new THREE.Mesh(geo, mat);
+                mesh.position.z = -i * 1.4;
+                sceneGroup.add(mesh);
+                rings.push({ mesh, index: i });
+            }
+            sceneObjects.tunnelRings = rings;
+        }
+
+        // =========================================================================
+        // 7. LOOP PRINCIPAL DE ANIMAÇÃO (CICLO PRECISO DE 5.0s A 12.0s)
+        // =========================================================================
+        function animateLoop(now) {
+            const dt = (now - studio.lastFrameTime) / 1000;
+            studio.lastFrameTime = now;
+
+            if (studio.isPlaying) {
+                studio.elapsed += dt * studio.speed;
+                if (studio.elapsed >= studio.duration) {
+                    if (studio.isLooping) {
+                        studio.elapsed = studio.elapsed % studio.duration;
+                    } else {
+                        studio.elapsed = studio.duration;
+                        studio.isPlaying = false;
+                        updatePlayPauseUI();
+                    }
+                }
+            }
+
+            const progress = Math.min(1, Math.max(0, studio.elapsed / studio.duration));
+            const fullAngle = progress * Math.PI * 2;
+            const wave = Math.sin(fullAngle);
+
+            document.getElementById('time-current').textContent = `${studio.elapsed.toFixed(2)}s`;
+            document.getElementById('time-total').textContent = `${studio.duration.toFixed(2)}s`;
+            document.getElementById('time-percentage').textContent = `${Math.round(progress * 100)}% do ciclo`;
+            document.getElementById('timeline-scrubber').value = Math.round(progress * 1000);
+
+            renderFrame(progress, fullAngle, wave);
+            requestAnimationFrame(animateLoop);
+        }
+
+        function renderFrame(progress, angle, wave) {
+            const currentScene = SCENES.find(s => s.id === studio.activeSceneId);
+            const amp = studio.intensity;
+
+            if (currentScene.engine === 'three') {
+                sceneGroup.rotation.x = studio.cameraRotX + Math.sin(angle) * 0.14 * amp;
+                sceneGroup.rotation.y = studio.cameraRotY + angle;
+
+                if (currentScene.id === 'nucleo-cmt' && sceneObjects.nucleo) {
+                    const { coreMesh, innerMesh, ring1, ring2, particles } = sceneObjects.nucleo;
+                    const pulse = 1 + wave * 0.18 * amp;
+                    coreMesh.scale.set(pulse, pulse, pulse);
+                    innerMesh.rotation.y = -angle * 2;
+                    innerMesh.rotation.x = angle;
+                    ring1.rotation.x = angle;
+                    ring1.rotation.y = angle * 0.5;
+                    ring2.rotation.y = -angle;
+                    particles.rotation.y = angle * 0.5;
+                }
+                else if (currentScene.id === 'malha-dados' && sceneObjects.waveNodes) {
+                    sceneObjects.waveNodes.forEach(({ mesh, gx, gz }) => {
+                        const dist = Math.sqrt((gx - 5.5) ** 2 + (gz - 5.5) ** 2);
+                        mesh.position.y = Math.sin(angle * 2 - dist * 0.65) * 1.35 * amp;
+                        const s = 0.8 + (mesh.position.y + 1.35) * 0.22;
+                        mesh.scale.set(s, s, s);
+                    });
+                }
+                else if (currentScene.id === 'tunel-vinheta' && sceneObjects.tunnelRings) {
+                    const totalDepth = 18 * 1.4;
+                    sceneObjects.tunnelRings.forEach(({ mesh, index }) => {
+                        const offset = ((index * 1.4) + progress * totalDepth * 2) % totalDepth;
+                        mesh.position.z = -totalDepth + offset + 3;
+                        mesh.rotation.z = angle + index * 0.25 * amp;
+                    });
+                }
+
+                renderer.render(scene, camera);
+            } else {
+                const rotY = (studio.cameraRotY * 42) + Math.sin(angle) * 26 * amp;
+                const rotX = (-studio.cameraRotX * 42) + Math.cos(angle) * 16 * amp;
+
+                if (currentScene.id === 'cartao-digital') {
+                    const card = document.getElementById('css3d-world-card');
+                    const glare = document.getElementById('holo-glare');
+                    const timerBadge = document.getElementById('css-card-timer');
+                    if (card) card.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${1 + wave * 0.04 * amp})`;
+                    if (glare) glare.style.transform = `translateX(${wave * 48}%)`;
+                    if (timerBadge) timerBadge.textContent = `${studio.elapsed.toFixed(1)}s / ${studio.duration.toFixed(1)}s`;
+                } else if (currentScene.id === 'tipografia-3d') {
+                    const typo = document.getElementById('css3d-world-typo');
+                    if (typo) typo.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+                }
+            }
+        }
+
+        // =========================================================================
+        // 8. CONTROLES DO ESTÚDIO & INTERAÇÃO COM MOUSE / TOQUE
+        // =========================================================================
+        function bindControls() {
+            const durSlider = document.getElementById('duration-slider');
+            durSlider.addEventListener('input', (e) => {
+                setExactDuration(parseFloat(e.target.value));
+            });
+
+            document.getElementById('intensity-slider').addEventListener('input', (e) => {
+                const pct = parseInt(e.target.value, 10);
+                studio.intensity = pct / 100;
+                document.getElementById('intensity-label').textContent = `${pct}%`;
+            });
+
+            document.getElementById('timeline-scrubber').addEventListener('input', (e) => {
+                studio.elapsed = (parseInt(e.target.value, 10) / 1000) * studio.duration;
+            });
+        }
+
+        function setExactDuration(seconds) {
+            const clamped = Math.min(12.0, Math.max(5.0, seconds));
+            studio.duration = clamped;
+            if (studio.elapsed > clamped) studio.elapsed = 0;
+
+            document.getElementById('duration-slider').value = clamped;
+            document.getElementById('duration-value-badge').textContent = `${clamped.toFixed(1)} seg`;
+            document.getElementById('hud-duration-badge').textContent = `Ciclo: ${clamped.toFixed(1)}s`;
+
+            document.querySelectorAll('.dur-preset-btn').forEach(btn => {
+                const val = parseFloat(btn.textContent);
+                btn.className = val === clamped
+                    ? 'dur-preset-btn py-1.5 px-2 rounded-lg cmt-accent-bg text-[11px] font-mono font-bold transition text-center'
+                    : 'dur-preset-btn py-1.5 px-2 rounded-lg cmt-surface border cmt-border text-[11px] font-mono font-bold hover:opacity-80 transition text-center';
+            });
+        }
+
+        function bindPointerOrbit() {
+            const viewport = document.getElementById('viewport-wrapper');
+
+            const onDown = (x, y) => {
+                studio.isDragging = true;
+                studio.lastPointerX = x;
+                studio.lastPointerY = y;
+            };
+
+            const onMove = (x, y) => {
+                if (!studio.isDragging) return;
+                studio.cameraRotY += (x - studio.lastPointerX) * 0.008;
+                studio.cameraRotX = Math.max(-1.2, Math.min(1.2, studio.cameraRotX + (y - studio.lastPointerY) * 0.008));
+                studio.lastPointerX = x;
+                studio.lastPointerY = y;
+
+                const degX = Math.round((studio.cameraRotX * 180) / Math.PI);
+                const degY = Math.round(((studio.cameraRotY * 180) / Math.PI) % 360);
+                document.getElementById('hud-camera-coords').textContent = `Rotação 3D • X ${degX}° Y ${degY}°`;
+            };
+
+            const onUp = () => { studio.isDragging = false; };
+
+            viewport.addEventListener('mousedown', e => onDown(e.clientX, e.clientY));
+            window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+            window.addEventListener('mouseup', onUp);
+
+            viewport.addEventListener('touchstart', e => {
+                if (e.touches.length === 1) onDown(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            window.addEventListener('touchmove', e => {
+                if (studio.isDragging && e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            window.addEventListener('touchend', onUp);
+        }
+
+        function resetCameraAngle() {
+            studio.cameraRotX = 0.24;
+            studio.cameraRotY = 0.45;
+            document.getElementById('hud-camera-coords').textContent = 'Câmara 3D centrada • X 14° Y 26°';
+            showToast('Perspetiva 3D centralizada.');
+        }
+
+        function selectScene(sceneId) {
+            studio.activeSceneId = sceneId;
+            const sc = SCENES.find(s => s.id === sceneId);
+            setExactDuration(sc.defaultDuration);
+            studio.elapsed = 0;
+            renderSceneSelector();
+            buildActiveScene();
+        }
+
+        function selectPalette(paletteId) {
+            studio.activePaletteId = paletteId;
+            renderPaletteSelector();
+            buildActiveScene();
+        }
+
+        function togglePlayPause() {
+            if (!studio.isPlaying && studio.elapsed >= studio.duration) studio.elapsed = 0;
+            studio.isPlaying = !studio.isPlaying;
+            updatePlayPauseUI();
+        }
+
+        function updatePlayPauseUI() {
+            document.getElementById('icon-play-pause').className = studio.isPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+            document.getElementById('label-play-pause').textContent = studio.isPlaying ? 'Pausar' : 'Reproduzir';
+        }
+
+        function restartAnimation() {
+            studio.elapsed = 0;
+            studio.isPlaying = true;
+            updatePlayPauseUI();
+        }
+
+        function toggleLoopMode() {
+            studio.isLooping = !studio.isLooping;
+            showToast(studio.isLooping ? 'Repetição contínua (Loop) ativada.' : 'Reprodução única (1 ciclo) ativada.');
+        }
+
+        function setPlaybackSpeed(speed) {
+            studio.speed = speed;
+            document.querySelectorAll('.speed-btn').forEach(btn => {
+                const active = parseFloat(btn.dataset.speed) === speed;
+                btn.className = active
+                    ? 'speed-btn px-2.5 py-1 rounded-lg text-xs font-mono font-bold cmt-accent-bg transition'
+                    : 'speed-btn px-2.5 py-1 rounded-lg text-xs font-mono font-semibold cmt-text-secondary transition';
+            });
+        }
+
+        // =========================================================================
+        // 9. GRAVAÇÃO DE VÍDEO WEBM (5s – 12s) PARA REDES SOCIAIS @carlamitertech
+        // =========================================================================
+        function toggleWebMRecording() {
+            const currentScene = SCENES.find(s => s.id === studio.activeSceneId);
+            if (currentScene.engine !== 'three') {
+                showToast('Para cenas CSS 3D, clique em "Integrar no Meu Site" para copiar o código HTML5/CSS3!');
+                return;
+            }
+
+            if (isRecording) {
+                stopWebMRecording();
+                return;
+            }
+
+            const canvas = document.getElementById('three-canvas');
+            if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+                showToast('Seu navegador não suporta gravação direta de vídeo WebM.');
+                return;
+            }
+
+            try {
+                const stream = canvas.captureStream(60);
+                mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+                recordedChunks = [];
+
+                mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(recordedChunks, { type: 'video/webm' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `carlamitertech-${studio.activeSceneId}-${studio.duration.toFixed(1)}s.webm`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    showToast(`Vídeo WebM (${studio.duration.toFixed(1)}s) baixado com sucesso!`, 'success');
+                };
+
+                studio.elapsed = 0;
+                studio.isPlaying = true;
+                updatePlayPauseUI();
+
+                mediaRecorder.start();
+                isRecording = true;
+                document.getElementById('rec-indicator').classList.add('rec-dot');
+                document.getElementById('rec-btn-label').textContent = `Gravando (${studio.duration.toFixed(1)}s)...`;
+                showToast(`Gravando ciclo exato de ${studio.duration.toFixed(1)}s para @carlamitertech...`, 'rec');
+
+                setTimeout(() => { if (isRecording) stopWebMRecording(); }, (studio.duration / studio.speed) * 1000);
+            } catch (e) {
+                showToast('Não foi possível iniciar a gravação neste navegador.');
+            }
+        }
+
+        function stopWebMRecording() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+            isRecording = false;
+            document.getElementById('rec-indicator').classList.remove('rec-dot');
+            document.getElementById('rec-btn-label').textContent = 'Gravar WebM';
+        }
+
+        // =========================================================================
+        // 10. MODAL DE INTEGRAÇÃO NO PORTFÓLIO CARLA MITER TECH
+        // =========================================================================
+        function openIntegrateModal() {
+            const sc = SCENES.find(s => s.id === studio.activeSceneId);
+            document.getElementById('code-modal-subtitle').textContent =
+                `Cena "${sc.name}" (${studio.duration.toFixed(1)}s) pronta para incorporar em carlamiter038-source.github.io/carlamitertech`;
+            switchCodeTab(studio.activeCodeTab);
+            document.getElementById('integrate-modal').classList.remove('hidden');
+        }
+
+        function closeIntegrateModal() {
+            document.getElementById('integrate-modal').classList.add('hidden');
+        }
+
+        function switchCodeTab(tab) {
+            studio.activeCodeTab = tab;
+            document.querySelectorAll('.code-tab').forEach(btn => {
+                btn.className = 'code-tab px-3.5 py-2 rounded-t-xl text-xs font-mono font-semibold cmt-text-secondary';
+            });
+            const activeBtn = document.getElementById(`code-tab-${tab}`);
+            if (activeBtn) {
+                activeBtn.className = 'code-tab px-3.5 py-2 rounded-t-xl text-xs font-mono font-bold cmt-surface border-t border-x cmt-border';
+            }
+            document.getElementById('exported-code-block').textContent = generateIntegrationCode(tab);
+        }
+
+        function generateIntegrationCode(tab) {
+            const sc = SCENES.find(s => s.id === studio.activeSceneId);
+            const pal = PALETTES.find(p => p.id === studio.activePaletteId);
+            const dur = studio.duration.toFixed(1);
+
+            if (tab === 'iframe') {
+                return `<!-- =================================================================
+     OPÇÃO 1: Incorporar o Estúdio 3D no site Carla Miter Tech
+     Salve este arquivo como "studio-3d.html" no seu repositório GitHub
+     e cole o bloco abaixo na seção de Projetos do seu index.html:
+     ================================================================= -->
+<section id="animacoes-3d" style="max-width: 1200px; margin: 3rem auto; padding: 0 1rem;">
+  <div style="border-radius: 1.5rem; overflow: hidden; border: 1px solid rgba(168,85,247,0.35); box-shadow: 0 20px 45px rgba(0,0,0,0.35);">
+    <iframe
+      src="./studio-3d.html"
+      title="Estúdio Interativo de Animações 3D - Carla Miter Tech"
+      width="100%"
+      height="780"
+      style="border: none; display: block;"
+      loading="lazy">
+    </iframe>
+  </div>
+</section>`;
+            }
+
+            if (tab === 'html') {
+                return `<!-- =================================================================
+     OPÇÃO 2: Componente Standalone HTML5 + CSS3 3D (@carlamitertech)
+     Cena: ${sc.name} | Duração Exata: ${dur}s
+     ================================================================= -->
+<div class="cmt-card-3d-wrapper">
+  <div class="cmt-card-3d">
+    <span class="cmt-badge">@carlamitertech • ${dur}s</span>
+    <h3>Carla Miter Tech</h3>
+    <p>Sistemas Web, PWAs, Design & Motion Graphics 3D</p>
+  </div>
+</div>
+
+<style>
+  .cmt-card-3d-wrapper {
+    perspective: 1100px;
+    display: grid;
+    place-items: center;
+    padding: 3rem 1rem;
+  }
+  .cmt-card-3d {
+    transform-style: preserve-3d;
+    background: linear-gradient(135deg, #0f172a, #2e1065);
+    border: 1px solid ${pal.primary};
+    box-shadow: 0 0 32px ${pal.primary}55;
+    border-radius: 1.5rem;
+    padding: 2rem;
+    color: #ffffff;
+    max-width: 380px;
+    animation: cmtFloat3D ${dur}s ease-in-out infinite;
+  }
+  .cmt-badge {
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: ${pal.primary};
+  }
+  @keyframes cmtFloat3D {
+    0%   { transform: rotateX(0deg) rotateY(0deg); }
+    50%  { transform: rotateX(12deg) rotateY(18deg) translateZ(24px); }
+    100% { transform: rotateX(0deg) rotateY(0deg); }
+  }
+</style>`;
+            }
+
+            if (tab === 'js') {
+                return `// =================================================================
+// Controlador Interativo 3D - Carla Miter Tech (5.0s a 12.0s)
+// =================================================================
+document.querySelectorAll('.cmt-card-3d').forEach((card) => {
+  const duracaoSegundos = Math.min(12, Math.max(5, ${dur}));
+  card.style.animationDuration = duracaoSegundos + 's';
+
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const rx = (((e.clientY - rect.top) / rect.height) - 0.5) * -22;
+    const ry = (((e.clientX - rect.left) / rect.width) - 0.5) * 22;
+    card.style.transform = \`rotateX(\${rx.toFixed(1)}deg) rotateY(\${ry.toFixed(1)}deg)\`;
+  });
+
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+  });
+});`;
+            }
+
+            return `<?php
+/**
+ * Carla Miter Tech (@carlamitertech)
+ * API PHP para salvar e validar configurações de animação 3D (5s a 12s)
+ */
+header('Content-Type: application/json; charset=utf-8');
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $dados = json_decode(file_get_contents('php://input'), true);
+    $duracao = (float) ($dados['duration'] ?? 8.0);
+
+    // Validação obrigatória: ciclo entre 5 e 12 segundos
+    if ($duracao < 5.0 || $duracao > 12.0) {
+        http_response_code(422);
+        echo json_encode(['erro' => 'A duração deve estar entre 5.0 e 12.0 segundos.']);
+        exit;
+    }
+
+    $registro = [
+        'marca'    => 'Carla Miter Tech',
+        'cena'     => htmlspecialchars($dados['sceneId'] ?? '${sc.id}', ENT_QUOTES, 'UTF-8'),
+        'duracao'  => $duracao,
+        'criadoEm' => date('c')
+    ];
+
+    file_put_contents(__DIR__ . '/cmt_presets.json', json_encode($registro, JSON_PRETTY_PRINT));
+    echo json_encode(['sucesso' => true, 'preset' => $registro]);
+}`;
+        }
+
+        function copyExportedCode() {
+            const code = document.getElementById('exported-code-block').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = code;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Código copiado! Pronto para colar no seu site Carla Miter Tech.', 'success');
+        }
+
+        window.addEventListener('DOMContentLoaded', initStudio);
+    </script>
+</body>
+</html>
+```

@@ -258,7 +258,7 @@
                     Animações 3D & Motion Graphics de 5 a 12 Segundos
                 </h1>
                 <p class="text-xs sm:text-sm cmt-text-secondary mt-0.5 max-w-3xl">
-                    Baixe direto no celular nos formatos <strong class="font-semibold">Stories (5s)</strong>, <strong class="font-semibold">Vinheta (8s)</strong> ou <strong class="font-semibold">Show (12s)</strong>, em 9:16 ou 16:9, para o portfólio <strong class="font-semibold">Carla Miter Tech</strong>.
+                    Baixe direto no celular em <strong class="font-semibold">MP4 ou WebM</strong> nos formatos <strong class="font-semibold">Stories (5s)</strong>, <strong class="font-semibold">Vinheta (8s)</strong> ou <strong class="font-semibold">Show (12s)</strong> para o portfólio <strong class="font-semibold">Carla Miter Tech</strong>.
                 </p>
             </div>
 
@@ -341,9 +341,9 @@
                     </span>
                 </div>
 
-                <!-- HUD Superior Direito (Gravar WebM + Recentrar Câmara) -->
+                <!-- HUD Superior Direito (Baixar Vídeo + Recentrar Câmara) -->
                 <div class="absolute top-3.5 right-3.5 flex items-center gap-2 z-10">
-                    <button id="btn-record-webm" onclick="toggleWebMRecording()" class="px-3 py-1.5 rounded-xl cmt-surface/95 hover:border-rose-500/60 backdrop-blur-md border cmt-border text-xs font-bold transition flex items-center gap-2 shadow-md" title="Gravar e baixar qualquer cena 3D em vídeo WebM">
+                    <button id="btn-record-webm" onclick="toggleWebMRecording()" class="px-3 py-1.5 rounded-xl cmt-surface/95 hover:border-rose-500/60 backdrop-blur-md border cmt-border text-xs font-bold transition flex items-center gap-2 shadow-md" title="Gravar e baixar qualquer cena 3D em vídeo">
                         <span id="rec-indicator" class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
                         <span id="rec-btn-label">Baixar Vídeo</span>
                     </button>
@@ -440,13 +440,26 @@
                     </div>
                 </div>
 
+                <!-- FORMATO DO ARQUIVO DE VÍDEO (MP4 vs WEBM) -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-semibold">Formato de Arquivo para Celular</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="setVideoFormat('mp4')" id="fmt-mp4" class="fmt-btn py-1.5 px-2.5 rounded-xl cmt-accent-bg text-[11px] font-mono font-bold transition text-center">
+                            MP4 (Galeria)
+                        </button>
+                        <button onclick="setVideoFormat('webm')" id="fmt-webm" class="fmt-btn py-1.5 px-2.5 rounded-xl cmt-surface border cmt-border text-[11px] font-mono font-bold hover:opacity-80 transition text-center">
+                            WebM (Rápido)
+                        </button>
+                    </div>
+                </div>
+
                 <!-- DOWNLOAD DIRETO NO CELULAR: STORIES (5s), VINHETA (8s) E SHOW (12s) -->
                 <div class="cmt-surface-alt border cmt-border rounded-xl p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold flex items-center gap-1.5">
                             <i class="fa-solid fa-mobile-screen-button cmt-accent-text"></i> Baixar no Celular
                         </span>
-                        <span class="text-[10px] font-mono cmt-text-muted">WebM</span>
+                        <span id="badge-video-ext" class="text-[10px] font-mono cmt-text-muted">.MP4</span>
                     </div>
 
                     <div class="grid grid-cols-1 gap-2">
@@ -493,9 +506,9 @@
                     </div>
                 </div>
 
-                <!-- Formato e Resolução de Vídeo WebM -->
+                <!-- Formato e Resolução de Vídeo -->
                 <div class="space-y-2">
-                    <label class="block text-xs font-semibold">Formato & Resolução do Vídeo</label>
+                    <label class="block text-xs font-semibold">Enquadramento & Resolução</label>
                     <div class="grid grid-cols-2 gap-2">
                         <button onclick="setVideoResolution(720, 1280)" id="res-9-16" class="res-btn py-1.5 px-2.5 rounded-xl cmt-surface border cmt-border text-[11px] font-mono font-bold hover:opacity-80 transition text-center">
                             9:16 Stories
@@ -513,7 +526,7 @@
                 <div class="pt-3 border-t cmt-border space-y-2.5">
                     <button id="btn-export-video-aside" onclick="toggleWebMRecording()" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition shadow-md flex items-center justify-center gap-2">
                         <i class="fa-solid fa-video"></i>
-                        <span id="aside-video-label">Baixar Cena Atual (.webm)</span>
+                        <span id="aside-video-label">Baixar Cena Atual (.mp4)</span>
                     </button>
 
                     <button onclick="openIntegrateModal()" class="w-full py-2.5 px-4 rounded-xl cmt-accent-bg text-xs font-bold transition shadow-md flex items-center justify-center gap-2">
@@ -670,6 +683,8 @@
             activePaletteId: 'cmt-purple',
             duration: 8.0,          // Rigorosamente entre 5.0 e 12.0 segundos
             exportSlug: 'vinheta',
+            videoFormat: 'mp4',     // 'mp4' ou 'webm'
+            isConverting: false,
             elapsed: 0.0,
             isPlaying: true,
             isLooping: true,
@@ -694,6 +709,7 @@
         let recordTimerId = null;
         let exportCanvas = null;
         let exportCtx = null;
+        let ffmpegInstance = null;
 
         // =========================================================================
         // 3. INICIALIZAÇÃO
@@ -719,7 +735,7 @@
             setTimeout(() => {
                 el.style.opacity = '0';
                 setTimeout(() => el.remove(), 300);
-            }, 3600);
+            }, 3800);
         }
 
         // =========================================================================
@@ -1117,7 +1133,6 @@
             const palette = PALETTES.find(p => p.id === studio.activePaletteId);
             const currentScene = SCENES.find(s => s.id === studio.activeSceneId);
 
-            // Fundo gradiente compatível com o tema
             const bgGrad = exportCtx.createLinearGradient(0, 0, w, h);
             if (studio.theme === 'light-minimal') {
                 bgGrad.addColorStop(0, '#f8fafc');
@@ -1132,7 +1147,6 @@
             exportCtx.fillStyle = bgGrad;
             exportCtx.fillRect(0, 0, w, h);
 
-            // Glow central suave
             const glow = exportCtx.createRadialGradient(w / 2, h / 2, 20, w / 2, h / 2, Math.max(w, h) * 0.45);
             glow.addColorStop(0, `${palette.primary}38`);
             glow.addColorStop(1, 'transparent');
@@ -1205,7 +1219,6 @@
                 exportCtx.restore();
             }
 
-            // Assinatura discreta no rodapé do vídeo
             const footerSize = Math.max(13, Math.round(Math.min(w, h) * 0.025));
             exportCtx.fillStyle = studio.theme === 'light-minimal' ? 'rgba(9,9,11,0.68)' : 'rgba(248,250,252,0.72)';
             exportCtx.font = `600 ${footerSize}px "JetBrains Mono", monospace`;
@@ -1233,6 +1246,17 @@
             document.getElementById('timeline-scrubber').addEventListener('input', (e) => {
                 studio.elapsed = (parseInt(e.target.value, 10) / 1000) * studio.duration;
             });
+        }
+
+        function setVideoFormat(fmt) {
+            studio.videoFormat = fmt === 'webm' ? 'webm' : 'mp4';
+            const activeCls = 'fmt-btn py-1.5 px-2.5 rounded-xl cmt-accent-bg text-[11px] font-mono font-bold transition text-center';
+            const inactiveCls = 'fmt-btn py-1.5 px-2.5 rounded-xl cmt-surface border cmt-border text-[11px] font-mono font-bold hover:opacity-80 transition text-center';
+
+            document.getElementById('fmt-mp4').className = studio.videoFormat === 'mp4' ? activeCls : inactiveCls;
+            document.getElementById('fmt-webm').className = studio.videoFormat === 'webm' ? activeCls : inactiveCls;
+            document.getElementById('badge-video-ext').textContent = `.${studio.videoFormat.toUpperCase()}`;
+            updateRecordingButtonsUI(isRecording);
         }
 
         function setVideoResolution(width, height) {
@@ -1281,8 +1305,8 @@
         }
 
         function downloadPresetVideo(seconds, slug) {
-            if (isRecording) {
-                stopWebMRecording();
+            if (isRecording || studio.isConverting) {
+                if (isRecording) stopWebMRecording();
                 return;
             }
             setExactDuration(seconds, slug);
@@ -1380,31 +1404,96 @@
         }
 
         // =========================================================================
-        // 9. GRAVAÇÃO DE VÍDEO WEBM (TODAS AS CENAS 3D • 5s – 12s)
+        // 9. GRAVAÇÃO E CONVERSÃO MP4 / WEBM NO CELULAR (5s – 12s)
         // =========================================================================
-        function getSupportedWebMMimeType() {
-            const candidates = [
+        function getSupportedMimeType(preferMp4) {
+            const mp4Candidates = [
+                'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+                'video/mp4'
+            ];
+            const webmCandidates = [
                 'video/webm;codecs=vp9',
                 'video/webm;codecs=vp8',
                 'video/webm'
             ];
             if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
-            return candidates.find(type => MediaRecorder.isTypeSupported(type)) || '';
+            const order = preferMp4 ? [...mp4Candidates, ...webmCandidates] : [...webmCandidates, ...mp4Candidates];
+            return order.find(type => MediaRecorder.isTypeSupported(type)) || '';
+        }
+
+        function triggerBlobDownload(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+        }
+
+        async function loadFFmpegScript() {
+            if (window.FFmpeg && window.FFmpeg.createFFmpeg) return window.FFmpeg;
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = 'https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js';
+                script.onload = () => window.FFmpeg ? resolve(window.FFmpeg) : reject(new Error('FFmpeg indisponível'));
+                script.onerror = () => reject(new Error('Falha ao carregar conversor MP4 no navegador'));
+                document.head.appendChild(script);
+            });
+        }
+
+        async function convertWebMBlobToMP4(webmBlob) {
+            const FFmpegLib = await loadFFmpegScript();
+            if (!ffmpegInstance) {
+                ffmpegInstance = FFmpegLib.createFFmpeg({ log: false });
+            }
+            if (!ffmpegInstance.isLoaded()) {
+                await ffmpegInstance.load();
+            }
+
+            const inputName = 'input_3d.webm';
+            const outputName = 'output_3d.mp4';
+            const arrayBuffer = await webmBlob.arrayBuffer();
+
+            ffmpegInstance.FS('writeFile', inputName, new Uint8Array(arrayBuffer));
+            await ffmpegInstance.run(
+                '-i', inputName,
+                '-c:v', 'libx264',
+                '-pix_fmt', 'yuv420p',
+                '-preset', 'ultrafast',
+                '-movflags', '+faststart',
+                outputName
+            );
+
+            const data = ffmpegInstance.FS('readFile', outputName);
+            try { ffmpegInstance.FS('unlink', inputName); } catch (_) {}
+            try { ffmpegInstance.FS('unlink', outputName); } catch (_) {}
+
+            return new Blob([data.buffer], { type: 'video/mp4' });
         }
 
         function updateRecordingButtonsUI(recording) {
-            const label = recording ? `Gravando (${studio.duration.toFixed(1)}s)...` : 'Baixar Vídeo';
-            document.getElementById('rec-btn-label').textContent = label;
+            const extLabel = studio.videoFormat.toUpperCase();
+            let label = `Baixar .${extLabel}`;
+            if (recording) label = `Gravando (${studio.duration.toFixed(1)}s)...`;
+            else if (studio.isConverting) label = 'Convertendo MP4...';
+
+            document.getElementById('rec-btn-label').textContent = recording ? `Gravando (${studio.duration.toFixed(1)}s)...` : (studio.isConverting ? 'MP4...' : 'Baixar Vídeo');
             document.getElementById('aside-video-label').textContent = recording
                 ? `Gravando ${studio.exportSlug.toUpperCase()} (${studio.duration.toFixed(1)}s)...`
-                : 'Baixar Cena Atual (.webm)';
+                : (studio.isConverting ? 'Convertendo para .MP4 no celular...' : `Baixar Cena Atual (.${studio.videoFormat})`);
 
             const dot = document.getElementById('rec-indicator');
-            if (recording) dot.classList.add('rec-dot');
+            if (recording || studio.isConverting) dot.classList.add('rec-dot');
             else dot.classList.remove('rec-dot');
         }
 
         function toggleWebMRecording() {
+            if (studio.isConverting) {
+                showToast('Aguarde a conversão do vídeo MP4 terminar.');
+                return;
+            }
             if (isRecording) {
                 stopWebMRecording();
                 return;
@@ -1424,7 +1513,7 @@
 
             try {
                 const stream = exportCanvas.captureStream(30);
-                const mimeType = getSupportedWebMMimeType();
+                const mimeType = getSupportedMimeType(studio.videoFormat === 'mp4');
                 mediaRecorder = mimeType
                     ? new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 6000000 })
                     : new MediaRecorder(stream, { videoBitsPerSecond: 6000000 });
@@ -1435,24 +1524,43 @@
                     if (e.data && e.data.size > 0) recordedChunks.push(e.data);
                 };
 
-                mediaRecorder.onstop = () => {
-                    const blobType = mimeType || 'video/webm';
-                    const blob = new Blob(recordedChunks, { type: blobType });
-                    if (blob.size > 0) {
-                        const url = URL.createObjectURL(blob);
-                        const a = document.createElement('a');
-                        a.href = url;
-                        a.download = `carlamitertech-${studio.exportSlug}-${studio.activeSceneId}-${studio.duration.toFixed(1)}s-${studio.videoWidth}x${studio.videoHeight}.webm`;
-                        document.body.appendChild(a);
-                        a.click();
-                        document.body.removeChild(a);
-                        setTimeout(() => URL.revokeObjectURL(url), 1200);
-                        showToast(`${studio.exportSlug.toUpperCase()} (${studio.duration.toFixed(1)}s) baixado no celular!`, 'success');
-                    } else {
-                        showToast('Não foi possível gerar o arquivo de vídeo neste navegador.');
-                    }
+                mediaRecorder.onstop = async () => {
+                    const recordedType = mimeType || 'video/webm';
+                    const rawBlob = new Blob(recordedChunks, { type: recordedType });
+                    const baseName = `carlamitertech-${studio.exportSlug}-${studio.activeSceneId}-${studio.duration.toFixed(1)}s-${studio.videoWidth}x${studio.videoHeight}`;
+
                     exportCanvas = null;
                     exportCtx = null;
+
+                    if (rawBlob.size === 0) {
+                        showToast('Não foi possível gerar o arquivo de vídeo neste navegador.');
+                        updateRecordingButtonsUI(false);
+                        return;
+                    }
+
+                    const wantsMp4 = studio.videoFormat === 'mp4';
+                    const alreadyMp4 = recordedType.includes('mp4');
+
+                    if (wantsMp4 && !alreadyMp4) {
+                        try {
+                            studio.isConverting = true;
+                            updateRecordingButtonsUI(false);
+                            showToast('Convertendo vídeo para .MP4 no celular...', 'rec');
+                            const mp4Blob = await convertWebMBlobToMP4(rawBlob);
+                            triggerBlobDownload(mp4Blob, `${baseName}.mp4`);
+                            showToast(`${studio.exportSlug.toUpperCase()} (.MP4) pronto para baixar no celular!`, 'success');
+                        } catch (convErr) {
+                            triggerBlobDownload(rawBlob, `${baseName}.webm`);
+                            showToast('Conversor MP4 indisponível neste aparelho; baixado em .WEBM.', 'info');
+                        } finally {
+                            studio.isConverting = false;
+                            updateRecordingButtonsUI(false);
+                        }
+                    } else {
+                        const finalExt = alreadyMp4 ? 'mp4' : 'webm';
+                        triggerBlobDownload(rawBlob, `${baseName}.${finalExt}`);
+                        showToast(`${studio.exportSlug.toUpperCase()} (.${finalExt.toUpperCase()}) baixado no celular!`, 'success');
+                    }
                 };
 
                 studio.elapsed = 0;
@@ -1652,3 +1760,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </script>
 </body>
 </html>
+

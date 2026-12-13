@@ -258,7 +258,7 @@
                     Animações 3D & Motion Graphics de 5 a 12 Segundos
                 </h1>
                 <p class="text-xs sm:text-sm cmt-text-secondary mt-0.5 max-w-3xl">
-                    Explore, personalize a duração exata (5.0s a 12.0s), baixe qualquer cena 3D em vídeo WebM para redes sociais ou copie o código pronto para incorporar no portfólio <strong class="font-semibold">Carla Miter Tech</strong>.
+                    Baixe direto no celular nos formatos <strong class="font-semibold">Stories (5s)</strong>, <strong class="font-semibold">Vinheta (8s)</strong> ou <strong class="font-semibold">Show (12s)</strong>, em 9:16 ou 16:9, para o portfólio <strong class="font-semibold">Carla Miter Tech</strong>.
                 </p>
             </div>
 
@@ -408,9 +408,9 @@
 
                 <div class="border-b cmt-border pb-3">
                     <h2 class="font-display font-bold text-xs uppercase tracking-wider flex items-center gap-2">
-                        <i class="fa-solid fa-sliders cmt-accent-text"></i> Ajustes da Animação
+                        <i class="fa-solid fa-sliders cmt-accent-text"></i> Ajustes & Download
                     </h2>
-                    <p class="text-[11px] cmt-text-secondary mt-0.5">Configure o tempo exato entre 5.0s e 12.0s</p>
+                    <p class="text-[11px] cmt-text-secondary mt-0.5">Configure entre 5.0s e 12.0s ou baixe direto no celular</p>
                 </div>
 
                 <!-- CONTROLE DE DURAÇÃO (5.0s a 12.0s) + BOTÕES RÁPIDOS -->
@@ -440,6 +440,42 @@
                     </div>
                 </div>
 
+                <!-- DOWNLOAD DIRETO NO CELULAR: STORIES (5s), VINHETA (8s) E SHOW (12s) -->
+                <div class="cmt-surface-alt border cmt-border rounded-xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold flex items-center gap-1.5">
+                            <i class="fa-solid fa-mobile-screen-button cmt-accent-text"></i> Baixar no Celular
+                        </span>
+                        <span class="text-[10px] font-mono cmt-text-muted">WebM</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-2">
+                        <button onclick="downloadPresetVideo(5.0, 'stories')" class="w-full py-2 px-3 rounded-xl cmt-surface hover:opacity-90 border cmt-border text-xs font-bold transition flex items-center justify-between">
+                            <span class="flex items-center gap-2">
+                                <i class="fa-solid fa-download text-rose-500"></i>
+                                <span>Baixar Stories</span>
+                            </span>
+                            <span class="font-mono text-[11px] cmt-text-secondary">5.0s</span>
+                        </button>
+
+                        <button onclick="downloadPresetVideo(8.0, 'vinheta')" class="w-full py-2 px-3 rounded-xl cmt-surface hover:opacity-90 border cmt-border text-xs font-bold transition flex items-center justify-between">
+                            <span class="flex items-center gap-2">
+                                <i class="fa-solid fa-download text-rose-500"></i>
+                                <span>Baixar Vinheta</span>
+                            </span>
+                            <span class="font-mono text-[11px] cmt-text-secondary">8.0s</span>
+                        </button>
+
+                        <button onclick="downloadPresetVideo(12.0, 'show')" class="w-full py-2 px-3 rounded-xl cmt-surface hover:opacity-90 border cmt-border text-xs font-bold transition flex items-center justify-between">
+                            <span class="flex items-center gap-2">
+                                <i class="fa-solid fa-download text-rose-500"></i>
+                                <span>Baixar Show</span>
+                            </span>
+                            <span class="font-mono text-[11px] cmt-text-secondary">12.0s</span>
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Intensidade / Amplitude 3D -->
                 <div class="space-y-2">
                     <div class="flex items-center justify-between text-xs">
@@ -457,24 +493,27 @@
                     </div>
                 </div>
 
-                <!-- Resolução de Vídeo WebM -->
+                <!-- Formato e Resolução de Vídeo WebM -->
                 <div class="space-y-2">
-                    <label class="block text-xs font-semibold">Resolução do Vídeo (.webm)</label>
+                    <label class="block text-xs font-semibold">Formato & Resolução do Vídeo</label>
                     <div class="grid grid-cols-2 gap-2">
-                        <button onclick="setVideoResolution(1280, 720)" id="res-720p" class="res-btn py-1.5 px-2.5 rounded-xl cmt-accent-bg text-[11px] font-mono font-bold transition text-center">
-                            HD 1280×720
+                        <button onclick="setVideoResolution(720, 1280)" id="res-9-16" class="res-btn py-1.5 px-2.5 rounded-xl cmt-surface border cmt-border text-[11px] font-mono font-bold hover:opacity-80 transition text-center">
+                            9:16 Stories
                         </button>
-                        <button onclick="setVideoResolution(1920, 1080)" id="res-1080p" class="res-btn py-1.5 px-2.5 rounded-xl cmt-surface border cmt-border text-[11px] font-mono font-bold hover:opacity-80 transition text-center">
-                            FHD 1920×1080
+                        <button onclick="setVideoResolution(1280, 720)" id="res-720p" class="res-btn py-1.5 px-2.5 rounded-xl cmt-accent-bg text-[11px] font-mono font-bold transition text-center">
+                            16:9 HD 720p
                         </button>
                     </div>
+                    <button onclick="setVideoResolution(1920, 1080)" id="res-1080p" class="w-full res-btn py-1.5 px-2.5 rounded-xl cmt-surface border cmt-border text-[11px] font-mono font-bold hover:opacity-80 transition text-center">
+                        16:9 Full HD 1920×1080
+                    </button>
                 </div>
 
                 <!-- Botões de Integração & Exportação -->
                 <div class="pt-3 border-t cmt-border space-y-2.5">
                     <button id="btn-export-video-aside" onclick="toggleWebMRecording()" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition shadow-md flex items-center justify-center gap-2">
                         <i class="fa-solid fa-video"></i>
-                        <span id="aside-video-label">Baixar Cena 3D em Vídeo</span>
+                        <span id="aside-video-label">Baixar Cena Atual (.webm)</span>
                     </button>
 
                     <button onclick="openIntegrateModal()" class="w-full py-2.5 px-4 rounded-xl cmt-accent-bg text-xs font-bold transition shadow-md flex items-center justify-center gap-2">
@@ -630,6 +669,7 @@
             activeSceneId: 'nucleo-cmt',
             activePaletteId: 'cmt-purple',
             duration: 8.0,          // Rigorosamente entre 5.0 e 12.0 segundos
+            exportSlug: 'vinheta',
             elapsed: 0.0,
             isPlaying: true,
             isLooping: true,
@@ -679,7 +719,7 @@
             setTimeout(() => {
                 el.style.opacity = '0';
                 setTimeout(() => el.remove(), 300);
-            }, 3400);
+            }, 3600);
         }
 
         // =========================================================================
@@ -1093,7 +1133,7 @@
             exportCtx.fillRect(0, 0, w, h);
 
             // Glow central suave
-            const glow = exportCtx.createRadialGradient(w / 2, h / 2, 20, w / 2, h / 2, w * 0.45);
+            const glow = exportCtx.createRadialGradient(w / 2, h / 2, 20, w / 2, h / 2, Math.max(w, h) * 0.45);
             glow.addColorStop(0, `${palette.primary}38`);
             glow.addColorStop(1, 'transparent');
             exportCtx.fillStyle = glow;
@@ -1110,7 +1150,7 @@
                 exportCtx.translate(w / 2, h / 2);
                 const skewX = Math.sin((rotY * Math.PI) / 180) * 0.16;
                 const scaleY = Math.max(0.75, Math.cos((rotX * Math.PI) / 180));
-                const cardW = Math.min(w * 0.56, 680);
+                const cardW = Math.min(w * 0.78, 680);
                 const cardH = cardW * 0.58;
                 exportCtx.transform(1, skewX, -skewX * 0.4, scaleY, 0, wave * 12);
 
@@ -1130,48 +1170,49 @@
 
                 exportCtx.fillStyle = palette.primary;
                 exportCtx.font = `bold ${Math.round(cardH * 0.09)}px "JetBrains Mono", monospace`;
-                exportCtx.fillText('@carlamitertech', -cardW / 2 + 36, -cardH / 2 + 54);
+                exportCtx.fillText('@carlamitertech', -cardW / 2 + 32, -cardH / 2 + 52);
 
                 exportCtx.fillStyle = '#ffffff';
-                exportCtx.font = `800 ${Math.round(cardH * 0.15)}px "Space Grotesk", sans-serif`;
-                exportCtx.fillText('CARLA MITER TECH', -cardW / 2 + 36, 8);
+                exportCtx.font = `800 ${Math.round(cardH * 0.14)}px "Space Grotesk", sans-serif`;
+                exportCtx.fillText('CARLA MITER TECH', -cardW / 2 + 32, 8);
 
                 exportCtx.fillStyle = '#cbd5e1';
-                exportCtx.font = `500 ${Math.round(cardH * 0.075)}px Inter, sans-serif`;
-                exportCtx.fillText('Sistemas Web • PWAs • Design & Contabilidade MEI', -cardW / 2 + 36, cardH / 2 - 36);
+                exportCtx.font = `500 ${Math.round(cardH * 0.07)}px Inter, sans-serif`;
+                exportCtx.fillText('Sistemas Web • PWAs • Design & MEI', -cardW / 2 + 32, cardH / 2 - 34);
                 exportCtx.restore();
             } else if (currentScene.id === 'tipografia-3d') {
                 exportCtx.save();
                 exportCtx.translate(w / 2, h / 2);
                 const depthOffset = wave * 18;
                 const textColor = studio.theme === 'light-minimal' ? '#09090b' : '#ffffff';
+                const baseFontSize = Math.round(Math.min(w, h) * 0.11);
 
-                // Camadas de profundidade
                 for (let i = 4; i >= 1; i--) {
                     exportCtx.fillStyle = `${palette.primary}33`;
-                    exportCtx.font = `800 ${Math.round(w * 0.082)}px "Space Grotesk", sans-serif`;
+                    exportCtx.font = `800 ${baseFontSize}px "Space Grotesk", sans-serif`;
                     exportCtx.textAlign = 'center';
                     exportCtx.fillText('CARLA MITER TECH', i * 4 + depthOffset * 0.2, i * 3);
                 }
 
                 exportCtx.fillStyle = textColor;
-                exportCtx.font = `800 ${Math.round(w * 0.082)}px "Space Grotesk", sans-serif`;
+                exportCtx.font = `800 ${baseFontSize}px "Space Grotesk", sans-serif`;
                 exportCtx.textAlign = 'center';
                 exportCtx.fillText('CARLA MITER TECH', 0, 0);
 
                 exportCtx.fillStyle = palette.secondary;
-                exportCtx.font = `700 ${Math.round(w * 0.024)}px "JetBrains Mono", monospace`;
-                exportCtx.fillText('INOVAÇÃO DIGITAL • ANIMAÇÃO 3D', 0, Math.round(w * 0.055));
+                exportCtx.font = `700 ${Math.max(14, Math.round(baseFontSize * 0.32))}px "JetBrains Mono", monospace`;
+                exportCtx.fillText('INOVAÇÃO DIGITAL • 3D', 0, Math.round(baseFontSize * 0.72));
                 exportCtx.restore();
             }
 
             // Assinatura discreta no rodapé do vídeo
-            exportCtx.fillStyle = studio.theme === 'light-minimal' ? 'rgba(9,9,11,0.65)' : 'rgba(248,250,252,0.7)';
-            exportCtx.font = `600 ${Math.round(h * 0.022)}px "JetBrains Mono", monospace`;
+            const footerSize = Math.max(13, Math.round(Math.min(w, h) * 0.025));
+            exportCtx.fillStyle = studio.theme === 'light-minimal' ? 'rgba(9,9,11,0.68)' : 'rgba(248,250,252,0.72)';
+            exportCtx.font = `600 ${footerSize}px "JetBrains Mono", monospace`;
             exportCtx.textAlign = 'left';
-            exportCtx.fillText(`${currentScene.name} • ${studio.duration.toFixed(1)}s`, 28, h - 24);
+            exportCtx.fillText(`${studio.exportSlug.toUpperCase()} • ${studio.duration.toFixed(1)}s`, 24, h - 22);
             exportCtx.textAlign = 'right';
-            exportCtx.fillText('@carlamitertech', w - 28, h - 24);
+            exportCtx.fillText('@carlamitertech', w - 24, h - 22);
         }
 
         // =========================================================================
@@ -1198,18 +1239,33 @@
             studio.videoWidth = width;
             studio.videoHeight = height;
 
-            const is720 = width === 1280;
-            document.getElementById('res-720p').className = is720
-                ? 'res-btn py-1.5 px-2.5 rounded-xl cmt-accent-bg text-[11px] font-mono font-bold transition text-center'
-                : 'res-btn py-1.5 px-2.5 rounded-xl cmt-surface border cmt-border text-[11px] font-mono font-bold hover:opacity-80 transition text-center';
-            document.getElementById('res-1080p').className = !is720
-                ? 'res-btn py-1.5 px-2.5 rounded-xl cmt-accent-bg text-[11px] font-mono font-bold transition text-center'
-                : 'res-btn py-1.5 px-2.5 rounded-xl cmt-surface border cmt-border text-[11px] font-mono font-bold hover:opacity-80 transition text-center';
+            const is916 = width === 720 && height === 1280;
+            const is720 = width === 1280 && height === 720;
+            const is1080 = width === 1920 && height === 1080;
+
+            const activeCls = 'res-btn py-1.5 px-2.5 rounded-xl cmt-accent-bg text-[11px] font-mono font-bold transition text-center';
+            const inactiveCls = 'res-btn py-1.5 px-2.5 rounded-xl cmt-surface border cmt-border text-[11px] font-mono font-bold hover:opacity-80 transition text-center';
+
+            document.getElementById('res-9-16').className = is916 ? activeCls : inactiveCls;
+            document.getElementById('res-720p').className = is720 ? activeCls : inactiveCls;
+            document.getElementById('res-1080p').className = `w-full ${is1080 ? activeCls : inactiveCls}`;
         }
 
-        function setExactDuration(seconds) {
+        function setExactDuration(seconds, slug = null) {
             const clamped = Math.min(12.0, Math.max(5.0, seconds));
             studio.duration = clamped;
+            if (slug) {
+                studio.exportSlug = slug;
+            } else if (clamped === 5.0) {
+                studio.exportSlug = 'stories';
+            } else if (clamped === 8.0) {
+                studio.exportSlug = 'vinheta';
+            } else if (clamped === 12.0) {
+                studio.exportSlug = 'show';
+            } else {
+                studio.exportSlug = 'animacao';
+            }
+
             if (studio.elapsed > clamped) studio.elapsed = 0;
 
             document.getElementById('duration-slider').value = clamped;
@@ -1222,6 +1278,15 @@
                     ? 'dur-preset-btn py-1.5 px-2 rounded-lg cmt-accent-bg text-[11px] font-mono font-bold transition text-center'
                     : 'dur-preset-btn py-1.5 px-2 rounded-lg cmt-surface border cmt-border text-[11px] font-mono font-bold hover:opacity-80 transition text-center';
             });
+        }
+
+        function downloadPresetVideo(seconds, slug) {
+            if (isRecording) {
+                stopWebMRecording();
+                return;
+            }
+            setExactDuration(seconds, slug);
+            toggleWebMRecording();
         }
 
         function bindPointerOrbit() {
@@ -1331,8 +1396,8 @@
             const label = recording ? `Gravando (${studio.duration.toFixed(1)}s)...` : 'Baixar Vídeo';
             document.getElementById('rec-btn-label').textContent = label;
             document.getElementById('aside-video-label').textContent = recording
-                ? `Gravando Vídeo (${studio.duration.toFixed(1)}s)...`
-                : 'Baixar Cena 3D em Vídeo';
+                ? `Gravando ${studio.exportSlug.toUpperCase()} (${studio.duration.toFixed(1)}s)...`
+                : 'Baixar Cena Atual (.webm)';
 
             const dot = document.getElementById('rec-indicator');
             if (recording) dot.classList.add('rec-dot');
@@ -1350,8 +1415,10 @@
             exportCanvas.height = studio.videoHeight;
             exportCtx = exportCanvas.getContext('2d');
 
-            if (!exportCanvas.captureStream || typeof MediaRecorder === 'undefined') {
-                showToast('Seu navegador não suporta exportação direta de vídeo WebM.');
+            if (typeof exportCanvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
+                exportCanvas = null;
+                exportCtx = null;
+                showToast('Este navegador de celular não suporta gravação de vídeo direto na tela. Use Chrome/Android ou abra o link no computador.', 'info');
                 return;
             }
 
@@ -1375,12 +1442,14 @@
                         const url = URL.createObjectURL(blob);
                         const a = document.createElement('a');
                         a.href = url;
-                        a.download = `carlamitertech-${studio.activeSceneId}-${studio.duration.toFixed(1)}s-${studio.videoHeight}p.webm`;
+                        a.download = `carlamitertech-${studio.exportSlug}-${studio.activeSceneId}-${studio.duration.toFixed(1)}s-${studio.videoWidth}x${studio.videoHeight}.webm`;
+                        document.body.appendChild(a);
                         a.click();
-                        setTimeout(() => URL.revokeObjectURL(url), 1000);
-                        showToast(`Vídeo WebM (${studio.duration.toFixed(1)}s • ${studio.videoHeight}p) baixado!`, 'success');
+                        document.body.removeChild(a);
+                        setTimeout(() => URL.revokeObjectURL(url), 1200);
+                        showToast(`${studio.exportSlug.toUpperCase()} (${studio.duration.toFixed(1)}s) baixado no celular!`, 'success');
                     } else {
-                        showToast('Não foi possível gerar quadros de vídeo neste navegador.');
+                        showToast('Não foi possível gerar o arquivo de vídeo neste navegador.');
                     }
                     exportCanvas = null;
                     exportCtx = null;
@@ -1393,7 +1462,7 @@
                 mediaRecorder.start(200);
                 isRecording = true;
                 updateRecordingButtonsUI(true);
-                showToast(`Gravando cena 3D em ${studio.videoHeight}p por ${studio.duration.toFixed(1)}s...`, 'rec');
+                showToast(`Gravando ${studio.exportSlug.toUpperCase()} (${studio.duration.toFixed(1)}s • ${studio.videoWidth}×${studio.videoHeight})...`, 'rec');
 
                 const totalMs = Math.max(500, (studio.duration / studio.speed) * 1000);
                 recordTimerId = setTimeout(() => {
@@ -1402,7 +1471,7 @@
             } catch (e) {
                 exportCanvas = null;
                 exportCtx = null;
-                showToast('Não foi possível iniciar a gravação de vídeo neste navegador.');
+                showToast('Não foi possível iniciar a gravação neste navegador mobile.');
             }
         }
 
@@ -1583,4 +1652,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </script>
 </body>
 </html>
-
